@@ -50,6 +50,50 @@ interval built from the other folds' errors so that no error is used to build it
 errors of a method, per horizon step or per series group) whose overall backtest coverage is closest to 80% is kept.
 SARIMA intervals come from statsmodels.
 
+## Data
+
+### Generator
+
+`python src/generate_data.py` writes `data/daily_sales.csv` (48,360 rows) and `figures/sample_series.png`. It uses
+`numpy.random.default_rng(42)`, so every run writes the same values. The daily units are Poisson counts around a rate
+of: base level x store scale x yearly trend x yearly season (cosine with a peak month) x weekday effect x a monthly
+shock (lognormal, log-sd 0.07) x daily noise (gamma, mean 1, CV 0.15).
+
+| Item | Name | Base units per day (S1) | Yearly growth | Yearly swing | Peak month | First sale |
+|---|---|---|---|---|---|---|
+| I1 | Rice 5 kg | 30 | 4% | 10% | March | 2019-01-01 |
+| I2 | Bottled water 6-pack | 25 | 6% | 35% | July | 2019-01-01 |
+| I3 | Black tea 250 g | 14 | 2% | 25% | January | 2019-01-01 |
+| I4 | Laundry detergent 3 kg | 8 | 3% | 8% | October | 2019-01-01 |
+| I5 | Umbrella | 0.09 | 0% | 95% | January | 2019-01-01 |
+| I6 | Iced coffee can | 12 | 10% | 30% | July | 2022-07-01 (3-month build-up) |
+
+Store scales: S1 1.00, S2 0.75, S3 1.35, S4 0.55, S5 0.90. Weekday effect (Monday to Sunday): 0.92, 0.92, 0.92, 0.95,
+1.25, 1.15, 0.95, so Friday and Saturday sell most.
+
+How the traps show up in the data:
+
+- **Different volume levels**: mean monthly units go from 1.3 (S4 umbrella) to 1,374.1 (S3 rice).
+- **Trend and yearly season**: for example S1 bottled water sells 9,458 units in 2019 and 12,517 in 2023, with a
+  July peak every year (see the plot).
+- **Weekly season**: the mean daily units are 19.70 on Fridays and 14.30 on Wednesdays.
+- **Low-volume item with zero months**: the umbrella has 13, 17, 10, 25 and 13 zero months in S1 to S5 (out of 60).
+- **Late launch**: iced coffee is first sold on 2022-07-01, so it has 18 months of history at the end of 2023.
+- **Missing days**: store S4 has no rows from 2021-03-15 to 2021-03-21 (a closed week), to test the completeness check.
+
+![Three sample series](figures/sample_series.png)
+
+### Data dictionary
+
+`data/daily_sales.csv` (generated, not committed)
+
+| Column | Type | Meaning |
+|---|---|---|
+| date | date (YYYY-MM-DD) | sales day, 2019-01-01 to 2023-12-31 |
+| store | text | store id, S1 to S5 |
+| item | text | item id, I1 to I6 (names in the table above) |
+| units | integer, 0 or more | units sold that day |
+
 ## Setup
 
 Python 3.13.18. From the project folder:
@@ -58,6 +102,8 @@ Python 3.13.18. From the project folder:
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+
+python src/generate_data.py          # data/daily_sales.csv and figures/sample_series.png
 ```
 
 ## Folder layout
