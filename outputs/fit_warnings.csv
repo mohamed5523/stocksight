@@ -1,0 +1,62 @@
+method,fold,series,fit,warning,chosen
+sarima,1,S1-I5,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,1,S1-I5,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,1,S2-I3,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,1,S2-I3,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,1,S2-I3,"(0, 0, 0)x(1, 1, 1, 12)",ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals,False
+sarima,1,S3-I4,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,1,S3-I4,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,1,S3-I4,"(0, 0, 0)x(1, 1, 1, 12)",ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals,False
+sarima,1,S5-I1,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,1,S5-I1,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,1,S5-I1,"(0, 0, 0)x(1, 1, 1, 12)",ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals,False
+sarima,1,S5-I5,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,1,S5-I5,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(0, 1, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(0, 1, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(0, 1, 1)x(0, 1, 0, 12)",EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.,False
+sarima,2,S1-I5,"(0, 1, 1)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.,False
+sarima,2,S1-I5,"(0, 1, 1)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(0, 1, 1)x(1, 1, 0, 12)",EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.,True
+sarima,2,S1-I5,"(0, 1, 1)x(1, 1, 1, 12)",EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.,False
+sarima,2,S1-I5,"(0, 1, 1)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(1, 1, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(1, 1, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(1, 1, 1)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(1, 1, 1)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(2, 1, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(2, 1, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(2, 1, 1)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S1-I5,"(2, 1, 1)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+holt_winters,2,S3-I4,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,False
+sarima,2,S5-I1,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,True
+sarima,2,S5-I1,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S5-I5,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,2,S5-I5,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+holt_winters mul only (comparison),2,S3-I4,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,True
+sarima,3,S1-I5,"(0, 1, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,3,S1-I5,"(0, 1, 1)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,True
+sarima,3,S1-I5,"(1, 1, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,3,S1-I5,"(1, 1, 1)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,3,S1-I5,"(2, 1, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,3,S1-I5,"(2, 1, 1)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+holt_winters,3,S3-I4,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,False
+sarima,3,S5-I1,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,True
+sarima,3,S5-I1,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,3,S5-I5,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+sarima,3,S5-I5,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.,False
+holt_winters mul only (comparison),3,S3-I4,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,True
+holt_winters,holdout,S1-I3,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,False
+sarima,holdout,S1-I5,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,False
+sarima,holdout,S3-I4,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,True
+sarima,holdout,S3-I4,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,False
+holt_winters,holdout,S5-I1,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,False
+sarima,holdout,S5-I1,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,False
+sarima,holdout,S5-I1,"(0, 0, 1)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,False
+sarima,holdout,S5-I1,"(1, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,False
+sarima,holdout,S5-I1,"(1, 0, 1)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,True
+sarima,holdout,S5-I1,"(1, 0, 1)x(0, 1, 1, 12)",ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals,True
+sarima,holdout,S5-I1,"(1, 0, 1)x(1, 1, 1, 12)",ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals,False
+holt_winters,holdout,S5-I3,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,False
+sarima,holdout,S5-I5,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,True
+holt_winters,future,S5-I3,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,True

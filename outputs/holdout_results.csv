@@ -1,0 +1,69 @@
+role,level,method,fold,group,series,status,used_method,limited_history,n_series,n_months,mae,smape,bias,mape,mae_ratio_snaive,coverage,mean_width
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S1-I1,model,seasonal_naive,False,1,6,114.17,10.77,-12.17,10.7,1.0,1.0,497.87
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S1-I1,model,holt_winters,False,1,6,100.97,9.64,-10.5,9.51,0.884,1.0,526.77
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S1-I2,model,seasonal_naive,False,1,6,117.67,10.2,-117.67,9.49,1.0,0.833,454.22
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S1-I2,model,holt_winters,False,1,6,92.88,8.55,-89.99,7.96,0.789,0.833,480.59
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S1-I3,model,seasonal_naive,False,1,6,28.33,6.24,-28.33,5.88,1.0,1.0,220.82
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S1-I3,model,holt_winters,False,1,6,30.78,5.59,-30.78,5.29,1.086,0.833,233.64
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S1-I4,model,seasonal_naive,False,1,6,39.0,14.07,-10.33,13.98,1.0,1.0,125.33
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S1-I4,model,holt_winters,False,1,6,30.96,11.15,-0.06,11.43,0.794,1.0,132.61
+baseline,series,seasonal_naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,S1-I5,model,seasonal_naive,False,1,6,1.17,38.89,-0.17,,1.0,0.5,1.06
+champion,series,holt_winters,holdout,Slow movers with a strong yearly pattern and months with zero sales,S1-I5,model,holt_winters,False,1,6,1.12,100.21,0.24,,0.957,0.333,1.24
+baseline,series,seasonal_naive,holdout,Limited history,S1-I6,model,seasonal_naive,True,1,6,160.17,33.33,-160.17,24.53,1.0,0.667,217.97
+champion,series,holt_winters,holdout,Limited history,S1-I6,fallback,seasonal_naive,True,1,6,160.17,33.33,-160.17,24.53,1.0,0.667,217.97
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S2-I1,model,seasonal_naive,False,1,6,48.33,6.28,-24.0,5.98,1.0,1.0,367.53
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S2-I1,model,holt_winters,False,1,6,54.89,7.18,-40.62,6.73,1.136,0.833,388.88
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S2-I2,model,seasonal_naive,False,1,6,60.0,8.04,-56.33,7.6,1.0,1.0,322.54
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S2-I2,model,holt_winters,False,1,6,68.71,9.04,-63.64,8.53,1.145,1.0,341.27
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S2-I3,model,seasonal_naive,False,1,6,40.33,11.42,-15.0,11.33,1.0,1.0,160.52
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S2-I3,model,holt_winters,False,1,6,21.35,5.95,-10.81,5.87,0.529,1.0,169.84
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S2-I4,model,seasonal_naive,False,1,6,24.17,11.33,4.17,12.28,1.0,0.833,98.76
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S2-I4,model,holt_winters,False,1,6,25.4,11.92,7.13,12.76,1.051,1.0,104.49
+baseline,series,seasonal_naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,S2-I5,model,seasonal_naive,False,1,6,1.33,98.15,-0.33,,1.0,0.167,0.64
+champion,series,holt_winters,holdout,Slow movers with a strong yearly pattern and months with zero sales,S2-I5,model,holt_winters,False,1,6,0.73,43.68,-0.51,,0.546,0.333,0.77
+baseline,series,seasonal_naive,holdout,Limited history,S2-I6,model,seasonal_naive,True,1,6,147.5,36.9,-144.5,26.42,1.0,0.5,161.87
+champion,series,holt_winters,holdout,Limited history,S2-I6,fallback,seasonal_naive,True,1,6,147.5,36.9,-144.5,26.42,1.0,0.5,161.87
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S3-I1,model,seasonal_naive,False,1,6,215.5,15.45,-205.17,14.07,1.0,0.833,645.89
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S3-I1,model,holt_winters,False,1,6,222.56,15.96,-218.98,14.45,1.033,0.667,683.39
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S3-I2,model,seasonal_naive,False,1,6,169.0,12.33,-17.33,12.1,1.0,0.833,621.74
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S3-I2,model,holt_winters,False,1,6,144.9,10.7,123.21,11.49,0.857,1.0,657.84
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S3-I3,model,seasonal_naive,False,1,6,73.0,10.39,-47.0,9.85,1.0,0.833,294.66
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S3-I3,model,holt_winters,False,1,6,107.12,15.32,-58.57,14.41,1.467,0.667,311.77
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S3-I4,model,seasonal_naive,False,1,6,34.0,8.65,-9.33,8.71,1.0,1.0,177.09
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S3-I4,model,holt_winters,False,1,6,32.85,8.13,-18.18,8.04,0.966,1.0,187.38
+baseline,series,seasonal_naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,S3-I5,model,seasonal_naive,False,1,6,1.5,91.63,-0.17,62.7,1.0,0.167,1.45
+champion,series,holt_winters,holdout,Slow movers with a strong yearly pattern and months with zero sales,S3-I5,model,holt_winters,False,1,6,1.1,50.4,-0.21,41.39,0.734,0.333,1.67
+baseline,series,seasonal_naive,holdout,Limited history,S3-I6,model,seasonal_naive,True,1,6,265.83,35.39,-259.83,25.25,1.0,0.5,294.97
+champion,series,holt_winters,holdout,Limited history,S3-I6,fallback,seasonal_naive,True,1,6,265.83,35.39,-259.83,25.25,1.0,0.5,294.97
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S4-I1,model,seasonal_naive,False,1,6,48.33,8.27,-20.0,7.95,1.0,1.0,277.08
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S4-I1,model,holt_winters,False,1,6,42.2,7.37,7.21,7.47,0.873,1.0,293.17
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S4-I2,model,seasonal_naive,False,1,6,95.33,15.78,-81.33,14.55,1.0,0.833,242.55
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S4-I2,model,holt_winters,False,1,6,85.84,13.82,-75.26,12.56,0.9,0.833,256.63
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S4-I3,model,seasonal_naive,False,1,6,25.17,10.15,-14.83,9.51,1.0,1.0,120.56
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S4-I3,model,holt_winters,False,1,6,20.89,8.4,-14.48,7.98,0.83,1.0,127.56
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S4-I4,model,seasonal_naive,False,1,6,28.0,17.9,-28.0,15.99,1.0,0.833,68.84
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S4-I4,model,holt_winters,False,1,6,15.35,9.33,-15.35,8.79,0.548,1.0,72.84
+baseline,series,seasonal_naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,S4-I5,model,seasonal_naive,False,1,6,1.33,93.65,0.0,,1.0,0.333,0.71
+champion,series,holt_winters,holdout,Slow movers with a strong yearly pattern and months with zero sales,S4-I5,model,holt_winters,False,1,6,1.47,152.22,0.24,,1.106,0.167,0.88
+baseline,series,seasonal_naive,holdout,Limited history,S4-I6,model,seasonal_naive,True,1,6,110.83,39.54,-110.83,31.09,1.0,0.333,118.33
+champion,series,holt_winters,holdout,Limited history,S4-I6,fallback,seasonal_naive,True,1,6,110.83,39.54,-110.83,31.09,1.0,0.333,118.33
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S5-I1,model,seasonal_naive,False,1,6,71.0,7.32,-24.67,7.13,1.0,1.0,441.72
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S5-I1,model,holt_winters,False,1,6,68.65,6.92,-24.0,6.87,0.967,1.0,467.37
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S5-I2,model,seasonal_naive,False,1,6,56.17,6.47,-45.5,6.09,1.0,1.0,403.61
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S5-I2,model,holt_winters,False,1,6,45.07,4.8,11.85,4.81,0.802,1.0,427.04
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S5-I3,model,seasonal_naive,False,1,6,31.83,8.1,13.5,8.52,1.0,1.0,191.86
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S5-I3,model,holt_winters,False,1,6,29.0,6.95,6.66,7.15,0.911,1.0,203.0
+baseline,series,seasonal_naive,holdout,Fast movers with a strong yearly pattern,S5-I4,model,seasonal_naive,False,1,6,48.67,18.07,-11.67,17.51,1.0,0.5,114.76
+champion,series,holt_winters,holdout,Fast movers with a strong yearly pattern,S5-I4,model,holt_winters,False,1,6,36.63,13.66,-9.26,13.22,0.753,0.667,121.42
+baseline,series,seasonal_naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,S5-I5,model,seasonal_naive,False,1,6,1.33,46.67,0.0,,1.0,0.333,0.77
+champion,series,holt_winters,holdout,Slow movers with a strong yearly pattern and months with zero sales,S5-I5,model,holt_winters,False,1,6,0.92,89.99,0.12,,0.689,0.333,0.91
+baseline,series,seasonal_naive,holdout,Limited history,S5-I6,model,seasonal_naive,True,1,6,142.83,29.99,-130.83,23.29,1.0,0.5,197.36
+champion,series,holt_winters,holdout,Limited history,S5-I6,fallback,seasonal_naive,True,1,6,142.83,29.99,-130.83,23.29,1.0,0.5,197.36
+baseline,group,seasonal_naive,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,68.4,10.86,-37.55,10.46,1.0,0.917,292.4
+champion,group,holt_winters,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,63.85,9.52,-26.22,9.27,0.933,0.917,309.37
+baseline,group,seasonal_naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,1.33,73.8,-0.13,,1.0,0.3,0.93
+champion,group,holt_winters,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,1.07,87.3,-0.02,,0.801,0.3,1.09
+baseline,group,seasonal_naive,holdout,Limited history,all,scored,,True,5,30,165.43,35.03,-161.23,26.12,1.0,0.5,198.1
+champion,group,holt_winters,holdout,Limited history,all,scored,,True,5,30,165.43,35.03,-161.23,26.12,1.0,0.5,198.1
+baseline,all,seasonal_naive,holdout,all,all,scored,,True,30,180,73.39,25.38,-51.93,,1.0,0.744,228.1
+champion,all,holt_winters,holdout,all,all,scored,,True,30,180,70.32,26.73,-44.36,,0.958,0.744,239.45

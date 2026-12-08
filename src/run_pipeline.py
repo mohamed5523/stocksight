@@ -451,4 +451,64 @@ interval_backtest = interval_rows(backtest, 'backtest')
 forecast_columns = ['period', 'fold', 'method', 'series', 'group', 'month', 'h', 'actual', 'forecast', 'lower', 'upper',
                     'used_method', 'status', 'limited_history', 'history_months', 'scale']
 save_csv(backtest[forecast_columns].sort_values(['method', 'fold', 'series', 'month']), 'backtest_forecasts.csv')
+
+# 8. Final holdout, opened once after the champion rule was applied
+print('\n=== 8. Holdout ===')
+holdout, holdout_details = run_classical('holdout', 'holdout', DEV_END, HOLDOUT,
+                                         ['naive', 'seasonal_naive', 'holt_winters', 'sarima'])
+holdout_lgbm, _ = run_lightgbm('holdout', 'holdout', DEV_END, HOLDOUT, lgbm_target, 'lightgbm')
+holdout = add_status(pd.concat([holdout, holdout_lgbm], ignore_index=True))
+holdout = with_model_intervals(intervals.apply_intervals(holdout, backtest_errors, pooling_choice))
+assert (holdout['lower'] <= holdout['upper']).all()
+holdout_metrics = metrics_table(holdout)
+save_csv(holdout[forecast_columns].sort_values(['method', 'series', 'month']), 'holdout_forecasts.csv')
+holdout_metrics['coverage'] = np.nan
+holdout_metrics['mean_width'] = np.nan
+for i, row in holdout_metrics.iterrows():
+    part = holdout[(holdout['method'] == row['method']) & holdout['status'].isin(['model', 'fallback'])]
+    if row['level'] == 'series':
+        part = part[part['series'] == row['series']]
+    elif row['level'] == 'group':
+        part = part[part['group'] == row['group']]
+    if len(part):
+        holdout_metrics.loc[i, 'coverage'] = coverage(part['actual'], part['lower'], part['upper'])
+        holdout_metrics.loc[i, 'mean_width'] = (part['upper'] - part['lower']).mean()
+holdout_results = holdout_metrics[holdout_metrics['method'].isin([champion, 'seasonal_naive'])].copy()
+holdout_results['role'] = np.where(holdout_results['method'] == champion, 'champion', 'baseline')
+holdout_results = holdout_results[['role'] + column_order[:-1] + ['mae_ratio_snaive', 'coverage', 'mean_width']]
+save_csv(holdout_results, 'holdout_results.csv')
+save_csv(holdout_metrics[holdout_metrics['level'] != 'series'], 'holdout_all_methods.csv')
+holdout_all = holdout_metrics[holdout_metrics['level'] == 'all'].set_index('method')
+print(holdout_all[['n_series', 'mae', 'smape', 'bias', 'mae_ratio_snaive', 'coverage', 'mean_width']].round(3).to_string())
+interval_evaluation = pd.concat([interval_backtest, interval_rows(holdout, 'holdout')], ignore_index=True)
+interval_evaluation['interval_source'] = np.where(interval_evaluation['method'] == 'sarima', 'statsmodels',
+                                                  f'empirical, pooled by {pooling_choice}')
+save_csv(interval_evaluation, 'interval_evaluation.csv')
+print(interval_evaluation[interval_evaluation['level'] == 'all'].round(3).to_string(index=False))
+
+# 9. Future forecast: the champion refitted on all 60 months
+print('\n=== 9. Future forecast ===')
+last_month = monthly.index.max()
+if champion == 'lightgbm':
+    future, _ = run_lightgbm('future', 'future', last_month, FUTURE, lgbm_target, 'lightgbm')
+else:
+    future, future_details = run_classical('future', 'future', last_month, FUTURE, [champion])
+    holdout_details += future_details
+all_errors = pd.concat([backtest_errors, intervals.own_errors(holdout)], ignore_index=True)
+future = intervals.apply_intervals(future, all_errors, pooling_choice)
+assert (future['lower'] <= future['forecast']).all() and (future['forecast'] <= future['upper']).all()
+assert future['forecast'].notna().all() and len(future) == len(monthly.columns) * len(FUTURE)
+forecast_future = future.assign(item_name=future['item'].map({k: v['name'] for k, v in ITEMS.items()}))
+forecast_future = forecast_future[['series', 'store', 'item', 'item_name', 'group', 'month', 'forecast', 'lower',
+                                   'upper', 'used_method', 'limited_history', 'history_months']]
+forecast_future = forecast_future.rename(columns={'lower': 'lower_80', 'upper': 'upper_80', 'used_method': 'method_used'})
+save_csv(forecast_future, 'forecast_future.csv')
+print(forecast_future.groupby(['method_used', 'limited_history']).size().to_string())
+print(forecast_future.head(6).to_string(index=False))
+save_csv(pd.concat([details_table, pd.DataFrame(holdout_details)], ignore_index=True), 'model_fit_details.csv')
+warnings_table = pd.DataFrame(fit_notes)
+warnings_table.to_csv(OUTPUTS / 'fit_warnings.csv', index=False)
+print('Fitting warnings recorded:')
+print(warnings_table.groupby(['method', 'warning'])['chosen'].agg(['size', 'sum']).rename(
+    columns={'size': 'fits', 'sum': 'in the chosen model'}).to_string() if len(warnings_table) else 'none')
 print(f'Run time: {time.time() - start:.1f} seconds')

@@ -1,0 +1,99 @@
+period,level,method,n_forecasts,coverage,mean_width,width_vs_actual,group,h,interval_source
+backtest,all,holt_winters,480,0.79,249.63,0.501,,,"empirical, pooled by all"
+backtest,all,lightgbm,480,0.779,238.02,0.478,,,"empirical, pooled by all"
+backtest,all,naive,480,0.781,466.74,0.937,,,"empirical, pooled by all"
+backtest,all,sarima,108,0.722,76.65,0.274,,,statsmodels
+backtest,all,seasonal_naive,480,0.777,229.38,0.46,,,"empirical, pooled by all"
+backtest,group,holt_winters,360,0.931,301.77,0.483,Fast movers with a strong yearly pattern,,"empirical, pooled by all"
+backtest,group,holt_winters,30,0.633,369.1,0.802,Limited history,,"empirical, pooled by all"
+backtest,group,holt_winters,90,0.278,1.23,0.493,Slow movers with a strong yearly pattern and months with zero sales,,"empirical, pooled by all"
+backtest,group,lightgbm,360,0.925,286.32,0.458,Fast movers with a strong yearly pattern,,"empirical, pooled by all"
+backtest,group,lightgbm,30,0.633,369.1,0.802,Limited history,,"empirical, pooled by all"
+backtest,group,lightgbm,90,0.244,1.17,0.469,Slow movers with a strong yearly pattern and months with zero sales,,"empirical, pooled by all"
+backtest,group,naive,360,0.9,591.0,0.945,Fast movers with a strong yearly pattern,,"empirical, pooled by all"
+backtest,group,naive,30,0.633,369.1,0.802,Limited history,,"empirical, pooled by all"
+backtest,group,naive,90,0.356,2.22,0.893,Slow movers with a strong yearly pattern and months with zero sales,,"empirical, pooled by all"
+backtest,group,sarima,54,0.593,149.45,0.268,Fast movers with a strong yearly pattern,,statsmodels
+backtest,group,sarima,54,0.852,3.86,1.679,Slow movers with a strong yearly pattern and months with zero sales,,statsmodels
+backtest,group,seasonal_naive,360,0.892,274.82,0.439,Fast movers with a strong yearly pattern,,"empirical, pooled by all"
+backtest,group,seasonal_naive,30,0.633,369.1,0.802,Limited history,,"empirical, pooled by all"
+backtest,group,seasonal_naive,90,0.367,1.05,0.422,Slow movers with a strong yearly pattern and months with zero sales,,"empirical, pooled by all"
+backtest,horizon,holt_winters,80,0.812,249.61,0.523,,1.0,"empirical, pooled by all"
+backtest,horizon,holt_winters,80,0.838,249.63,0.548,,2.0,"empirical, pooled by all"
+backtest,horizon,holt_winters,80,0.8,249.64,0.495,,3.0,"empirical, pooled by all"
+backtest,horizon,holt_winters,80,0.762,249.64,0.498,,4.0,"empirical, pooled by all"
+backtest,horizon,holt_winters,80,0.762,249.64,0.474,,5.0,"empirical, pooled by all"
+backtest,horizon,holt_winters,80,0.762,249.62,0.475,,6.0,"empirical, pooled by all"
+backtest,horizon,lightgbm,80,0.825,238.01,0.499,,1.0,"empirical, pooled by all"
+backtest,horizon,lightgbm,80,0.825,238.02,0.523,,2.0,"empirical, pooled by all"
+backtest,horizon,lightgbm,80,0.788,238.03,0.472,,3.0,"empirical, pooled by all"
+backtest,horizon,lightgbm,80,0.8,238.03,0.475,,4.0,"empirical, pooled by all"
+backtest,horizon,lightgbm,80,0.738,238.03,0.452,,5.0,"empirical, pooled by all"
+backtest,horizon,lightgbm,80,0.7,238.03,0.453,,6.0,"empirical, pooled by all"
+backtest,horizon,naive,80,0.9,466.74,0.978,,1.0,"empirical, pooled by all"
+backtest,horizon,naive,80,0.925,466.74,1.025,,2.0,"empirical, pooled by all"
+backtest,horizon,naive,80,0.888,466.74,0.926,,3.0,"empirical, pooled by all"
+backtest,horizon,naive,80,0.812,466.74,0.931,,4.0,"empirical, pooled by all"
+backtest,horizon,naive,80,0.65,466.74,0.885,,5.0,"empirical, pooled by all"
+backtest,horizon,naive,80,0.512,466.74,0.889,,6.0,"empirical, pooled by all"
+backtest,horizon,sarima,18,0.778,76.51,0.274,,1.0,statsmodels
+backtest,horizon,sarima,18,0.778,76.78,0.286,,2.0,statsmodels
+backtest,horizon,sarima,18,0.611,76.64,0.258,,3.0,statsmodels
+backtest,horizon,sarima,18,0.667,76.85,0.263,,4.0,statsmodels
+backtest,horizon,sarima,18,0.778,76.63,0.288,,5.0,statsmodels
+backtest,horizon,sarima,18,0.722,76.5,0.277,,6.0,statsmodels
+backtest,horizon,seasonal_naive,80,0.825,229.36,0.481,,1.0,"empirical, pooled by all"
+backtest,horizon,seasonal_naive,80,0.775,229.38,0.504,,2.0,"empirical, pooled by all"
+backtest,horizon,seasonal_naive,80,0.812,229.37,0.455,,3.0,"empirical, pooled by all"
+backtest,horizon,seasonal_naive,80,0.8,229.39,0.458,,4.0,"empirical, pooled by all"
+backtest,horizon,seasonal_naive,80,0.712,229.4,0.435,,5.0,"empirical, pooled by all"
+backtest,horizon,seasonal_naive,80,0.738,229.38,0.437,,6.0,"empirical, pooled by all"
+holdout,all,holt_winters,180,0.744,239.45,0.445,,,"empirical, pooled by all"
+holdout,all,lightgbm,180,0.778,233.08,0.433,,,"empirical, pooled by all"
+holdout,all,naive,180,0.817,486.25,0.903,,,"empirical, pooled by all"
+holdout,all,sarima,36,0.889,69.39,0.241,,,statsmodels
+holdout,all,seasonal_naive,180,0.744,228.1,0.424,,,"empirical, pooled by all"
+holdout,group,holt_winters,120,0.917,309.37,0.464,Fast movers with a strong yearly pattern,,"empirical, pooled by all"
+holdout,group,holt_winters,30,0.5,198.1,0.354,Limited history,,"empirical, pooled by all"
+holdout,group,holt_winters,30,0.3,1.09,0.489,Slow movers with a strong yearly pattern and months with zero sales,,"empirical, pooled by all"
+holdout,group,lightgbm,120,0.942,299.84,0.45,Fast movers with a strong yearly pattern,,"empirical, pooled by all"
+holdout,group,lightgbm,30,0.5,198.1,0.354,Limited history,,"empirical, pooled by all"
+holdout,group,lightgbm,30,0.4,1.02,0.457,Slow movers with a strong yearly pattern and months with zero sales,,"empirical, pooled by all"
+holdout,group,naive,120,0.908,623.42,0.935,Fast movers with a strong yearly pattern,,"empirical, pooled by all"
+holdout,group,naive,30,0.867,422.37,0.755,Limited history,,"empirical, pooled by all"
+holdout,group,naive,30,0.4,1.45,0.649,Slow movers with a strong yearly pattern and months with zero sales,,"empirical, pooled by all"
+holdout,group,sarima,18,0.889,135.06,0.235,Fast movers with a strong yearly pattern,,statsmodels
+holdout,group,sarima,18,0.889,3.72,1.858,Slow movers with a strong yearly pattern and months with zero sales,,statsmodels
+holdout,group,seasonal_naive,120,0.917,292.4,0.438,Fast movers with a strong yearly pattern,,"empirical, pooled by all"
+holdout,group,seasonal_naive,30,0.5,198.1,0.354,Limited history,,"empirical, pooled by all"
+holdout,group,seasonal_naive,30,0.3,0.93,0.415,Slow movers with a strong yearly pattern and months with zero sales,,"empirical, pooled by all"
+holdout,horizon,holt_winters,30,0.767,239.39,0.417,,1.0,"empirical, pooled by all"
+holdout,horizon,holt_winters,30,0.733,239.45,0.416,,2.0,"empirical, pooled by all"
+holdout,horizon,holt_winters,30,0.733,239.46,0.439,,3.0,"empirical, pooled by all"
+holdout,horizon,holt_winters,30,0.8,239.46,0.455,,4.0,"empirical, pooled by all"
+holdout,horizon,holt_winters,30,0.7,239.46,0.469,,5.0,"empirical, pooled by all"
+holdout,horizon,holt_winters,30,0.733,239.46,0.48,,6.0,"empirical, pooled by all"
+holdout,horizon,lightgbm,30,0.767,233.03,0.406,,1.0,"empirical, pooled by all"
+holdout,horizon,lightgbm,30,0.7,233.04,0.405,,2.0,"empirical, pooled by all"
+holdout,horizon,lightgbm,30,0.7,233.1,0.428,,3.0,"empirical, pooled by all"
+holdout,horizon,lightgbm,30,0.867,233.1,0.443,,4.0,"empirical, pooled by all"
+holdout,horizon,lightgbm,30,0.833,233.1,0.457,,5.0,"empirical, pooled by all"
+holdout,horizon,lightgbm,30,0.8,233.1,0.468,,6.0,"empirical, pooled by all"
+holdout,horizon,naive,30,0.967,486.25,0.848,,1.0,"empirical, pooled by all"
+holdout,horizon,naive,30,0.933,486.25,0.845,,2.0,"empirical, pooled by all"
+holdout,horizon,naive,30,0.833,486.25,0.892,,3.0,"empirical, pooled by all"
+holdout,horizon,naive,30,0.867,486.25,0.924,,4.0,"empirical, pooled by all"
+holdout,horizon,naive,30,0.733,486.25,0.953,,5.0,"empirical, pooled by all"
+holdout,horizon,naive,30,0.567,486.25,0.975,,6.0,"empirical, pooled by all"
+holdout,horizon,sarima,6,0.833,68.69,0.264,,1.0,statsmodels
+holdout,horizon,sarima,6,1.0,68.93,0.281,,2.0,statsmodels
+holdout,horizon,sarima,6,1.0,69.22,0.26,,3.0,statsmodels
+holdout,horizon,sarima,6,1.0,69.86,0.227,,4.0,statsmodels
+holdout,horizon,sarima,6,0.833,69.76,0.231,,5.0,statsmodels
+holdout,horizon,sarima,6,0.667,69.87,0.202,,6.0,statsmodels
+holdout,horizon,seasonal_naive,30,0.767,228.04,0.398,,1.0,"empirical, pooled by all"
+holdout,horizon,seasonal_naive,30,0.667,228.04,0.396,,2.0,"empirical, pooled by all"
+holdout,horizon,seasonal_naive,30,0.667,228.12,0.419,,3.0,"empirical, pooled by all"
+holdout,horizon,seasonal_naive,30,0.833,228.14,0.433,,4.0,"empirical, pooled by all"
+holdout,horizon,seasonal_naive,30,0.8,228.14,0.447,,5.0,"empirical, pooled by all"
+holdout,horizon,seasonal_naive,30,0.733,228.14,0.458,,6.0,"empirical, pooled by all"
