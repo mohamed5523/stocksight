@@ -1,0 +1,6 @@
+series_set,variant,fits,geo_mean_mae_ratio
+series with no zero months,add only,60,0.84
+series with no zero months,mul only,60,0.842
+series with no zero months,chosen by AICc,60,0.845
+series with zero months,add only,15,1.099
+series with zero months,chosen by AICc,15,1.099

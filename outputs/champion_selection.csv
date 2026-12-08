@@ -1,0 +1,6 @@
+method,geo_mean_mae_ratio,series,candidate,champion
+naive,1.596,25,True,False
+seasonal_naive,1.0,25,True,False
+holt_winters,0.882,25,True,True
+lightgbm,0.956,25,True,False
+sarima,1.041,6,False,False

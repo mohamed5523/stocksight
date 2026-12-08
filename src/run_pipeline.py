@@ -15,8 +15,9 @@ from folds import make_folds
 import features as feat
 import grouping
 import models
-from config import (DAILY_FILE, DEV_END, FIGURES, FUTURE, GROUP_MIN_ARI, HOLDOUT, ITEMS, LIMITED_GROUP,
-                    MIN_MONTHS_MODEL, MIN_SARIMA_SERIES, OUTPUTS, REPORT)
+from config import (CHAMPION_MARGIN, DAILY_FILE, DEV_END, FIGURES, FUTURE, GROUP_MIN_ARI, HOLDOUT, ITEMS, LIMITED_GROUP,
+                    MIN_MONTHS_MODEL, MIN_SARIMA_SERIES, OUTPUTS, REPORT, SIMPLICITY)
+from metrics import scores
 
 UNIT_COLUMNS = {'mae', 'bias', 'smape', 'mape', 'mean_width', 'forecast', 'lower', 'upper', 'lower_80', 'upper_80', 'by_hand',
                 'pipeline', 'mean_monthly_units', 'aic', 'aicc_add', 'aicc_mul'}
@@ -271,4 +272,126 @@ print(target_table.round(4).to_string(index=False))
 print('LightGBM target kept:', lgbm_target)
 lightgbm_chosen = lgbm_backtest[lgbm_backtest['method'] == f'lightgbm_{lgbm_target}'].assign(method='lightgbm')
 backtest = pd.concat([backtest, lightgbm_chosen], ignore_index=True)
+
+
+# 6. Metrics by method, fold, series and group, and the champion
+def add_status(frame):
+    out = frame.copy()
+    no_actual = out.groupby(['period', 'fold', 'method', 'series'])['actual'].transform(lambda a: a.isna().all())
+    out['status'] = np.select([no_actual, out['used_method'].isna(), out['used_method'] != out['method']],
+                              ['not launched', 'not forecastable', 'fallback'], 'model')
+    return out
+
+
+def pooled(part):
+    return scores(part['actual'], part['forecast'])
+
+
+def metrics_table(frame, folds_label='fold'):
+    scored = frame[frame['status'].isin(['model', 'fallback'])]
+    snaive = scored[scored['method'] == 'seasonal_naive']
+    rows = []
+    for (method, fold, sid), part in frame.groupby(['method', folds_label, 'series'], sort=False):
+        row = {'level': 'series', 'method': method, 'fold': fold, 'group': part['group'].iloc[0], 'series': sid,
+               'status': part['status'].iloc[0], 'used_method': part['used_method'].iloc[0],
+               'limited_history': bool(part['limited_history'].iloc[0]), 'n_series': 1,
+               'n_months': int(part['actual'].notna().sum())}
+        if row['status'] in ('model', 'fallback'):
+            row.update(pooled(part))
+            base = snaive[(snaive[folds_label] == fold) & (snaive['series'] == sid)]
+            row['mae_ratio_snaive'] = row['mae'] / pooled(base)['mae']
+        rows.append(row)
+    for level, keys in (('group', ['method', folds_label, 'group']), ('all', ['method', folds_label])):
+        for key, part in scored.groupby(keys, sort=False):
+            key = dict(zip(keys, key))
+            base = snaive[(snaive[folds_label] == key[folds_label])
+                          & snaive['series'].isin(part['series'].unique())
+                          & (snaive['group'] == key['group'] if level == 'group' else True)]
+            row = {'level': level, **key, 'series': 'all', 'status': 'scored', 'n_series': part['series'].nunique(),
+                   'n_months': len(part), 'limited_history': bool(part['limited_history'].any()), **pooled(part)}
+            row['mae_ratio_snaive'] = row['mae'] / pooled(base)['mae']
+            rows.append(row)
+    table = pd.DataFrame(rows)
+    table['group'] = table['group'].fillna('all')
+    return table
+
+
+print('\n=== 6. Metrics and champion ===')
+backtest = add_status(backtest)
+by_fold = metrics_table(backtest)
+over_folds = metrics_table(backtest.assign(fold='all'))
+backtest_metrics = pd.concat([by_fold, over_folds], ignore_index=True)
+column_order = ['level', 'method', 'fold', 'group', 'series', 'status', 'used_method', 'limited_history', 'n_series',
+                'n_months', 'mae', 'smape', 'bias', 'mape', 'mae_ratio_snaive']
+backtest_metrics = backtest_metrics[column_order]
+save_csv(backtest_metrics, 'backtest_metrics.csv')
+status_counts = backtest[backtest['h'] == 1].groupby(['method', 'fold', 'status']).size().unstack(fill_value=0)
+status_counts.to_csv(OUTPUTS / 'scoring_status_counts.csv')
+print(status_counts.to_string())
+overall = backtest_metrics[(backtest_metrics['level'] == 'all')]
+print(overall.pivot(index='method', columns='fold', values='mae_ratio_snaive').round(3).to_string())
+print(overall[overall['fold'] == 'all'][['method', 'n_series', 'mae', 'smape', 'bias', 'mae_ratio_snaive']].round(3).to_string(
+    index=False))
+
+series_all = backtest_metrics[(backtest_metrics['level'] == 'series') & (backtest_metrics['fold'] == 'all')
+                              & (backtest_metrics['status'] == 'model') & ~backtest_metrics['limited_history']]
+champion_scores = {method: geometric_mean(series_all.loc[series_all['method'] == method, 'mae_ratio_snaive'])
+                   for method in SIMPLICITY}
+best = min(champion_scores.values())
+champion = next(m for m in SIMPLICITY if champion_scores[m] <= best * (1 + CHAMPION_MARGIN))
+sarima_series_scores = series_all[series_all['series'].isin(sarima_series)]
+champion_table = pd.DataFrame({'method': list(champion_scores) + ['sarima'],
+                               'geo_mean_mae_ratio': list(champion_scores.values()) + [geometric_mean(
+                                   sarima_series_scores.loc[sarima_series_scores['method'] == 'sarima', 'mae_ratio_snaive'])],
+                               'series': [series_all['method'].eq(m).sum() for m in champion_scores] +
+                                         [sarima_series_scores['method'].eq('sarima').sum()]})
+champion_table['candidate'] = champion_table['method'] != 'sarima'
+champion_table['champion'] = champion_table['method'] == champion
+save_csv(champion_table, 'champion_selection.csv')
+print(champion_table.round(4).to_string(index=False))
+print('Champion (development backtest only):', champion)
+
+hw_table = pd.DataFrame(hw_variants)
+snaive_mae = by_fold[(by_fold['level'] == 'series') & (by_fold['method'] == 'seasonal_naive')].set_index(
+    ['fold', 'series'])['mae']
+hw_table['mae_ratio'] = hw_table['mae'] / snaive_mae.reindex(pd.MultiIndex.from_frame(hw_table[['fold', 'series']])).to_numpy()
+hw_aicc = by_fold[(by_fold['level'] == 'series') & (by_fold['method'] == 'holt_winters') & (by_fold['status'] == 'model')]
+both_possible = hw_table.loc[hw_table['seasonal'] == 'mul', ['fold', 'series']].apply(tuple, axis=1)
+compare_rows = []
+for subset, keys in (('series with no zero months', set(both_possible)),
+                     ('series with zero months', set(hw_table[['fold', 'series']].apply(tuple, axis=1)) - set(both_possible))):
+    in_subset = lambda frame: frame[['fold', 'series']].apply(tuple, axis=1).isin(keys)
+    for variant in ('add', 'mul'):
+        part = hw_table[(hw_table['seasonal'] == variant) & in_subset(hw_table)]
+        if len(part):
+            compare_rows.append({'series_set': subset, 'variant': f'{variant} only', 'fits': len(part),
+                                 'geo_mean_mae_ratio': geometric_mean(part['mae_ratio'])})
+    part = hw_aicc[in_subset(hw_aicc)]
+    compare_rows.append({'series_set': subset, 'variant': 'chosen by AICc', 'fits': len(part),
+                         'geo_mean_mae_ratio': geometric_mean(part['mae_ratio_snaive'])})
+hw_compare = pd.DataFrame(compare_rows)
+save_csv(hw_compare, 'holt_winters_seasonal_comparison.csv')
+print(hw_compare.round(4).to_string(index=False))
+
+# hand check: one lag, one shifted rolling mean, MAE and bias for one series and fold
+check_series, check_fold = 'S1-I1', 1
+check_origin = fold_table.loc[0, 'test_start']
+feature_row = history_features[(history_features['series'] == check_series) & (history_features['month'] == check_origin)].iloc[0]
+values = monthly[check_series]
+hand = backtest[(backtest['series'] == check_series) & (backtest['fold'] == check_fold) & (backtest['method'] == 'holt_winters')]
+hand_check = pd.DataFrame([
+    {'quantity': 'lag_1 at the fold 1 origin', 'by_hand': values.loc[check_origin - pd.offsets.MonthBegin(1)],
+     'pipeline': feature_row['lag_1']},
+    {'quantity': 'roll_mean_3 at the fold 1 origin', 'by_hand': values.loc[check_origin - pd.offsets.MonthBegin(3):
+                                                                           check_origin - pd.offsets.MonthBegin(1)].mean(),
+     'pipeline': feature_row['roll_mean_3']},
+    {'quantity': 'Holt-Winters MAE, fold 1', 'by_hand': sum(abs(f - a) for f, a in zip(hand['forecast'], hand['actual'])) / 6,
+     'pipeline': by_fold.query("level == 'series' and method == 'holt_winters' and fold == 1 and series == @check_series")['mae'].iloc[0]},
+    {'quantity': 'Holt-Winters bias, fold 1', 'by_hand': sum(f - a for f, a in zip(hand['forecast'], hand['actual'])) / 6,
+     'pipeline': by_fold.query("level == 'series' and method == 'holt_winters' and fold == 1 and series == @check_series")['bias'].iloc[0]},
+])
+assert np.allclose(hand_check['by_hand'], hand_check['pipeline'])
+hand_check.insert(0, 'series', check_series)
+save_csv(hand_check, 'hand_check.csv')
+print(hand_check.round(4).to_string(index=False))
 print(f'Run time: {time.time() - start:.1f} seconds')

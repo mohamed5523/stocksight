@@ -1,0 +1,16 @@
+method,fold,fallback,model,not forecastable,not launched
+holt_winters,1,0,25,0,5
+holt_winters,2,0,25,5,0
+holt_winters,3,5,25,0,0
+lightgbm,1,0,25,0,5
+lightgbm,2,0,25,5,0
+lightgbm,3,5,25,0,0
+naive,1,0,25,0,5
+naive,2,0,25,5,0
+naive,3,0,30,0,0
+sarima,1,0,6,0,0
+sarima,2,0,6,0,0
+sarima,3,0,6,0,0
+seasonal_naive,1,0,25,0,5
+seasonal_naive,2,0,25,5,0
+seasonal_naive,3,5,25,0,0

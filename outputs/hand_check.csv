@@ -1,0 +1,5 @@
+series,quantity,by_hand,pipeline
+S1-I1,lag_1 at the fold 1 origin,1052.0,1052.0
+S1-I1,roll_mean_3 at the fold 1 origin,1046.67,1046.67
+S1-I1,"Holt-Winters MAE, fold 1",73.87,73.87
+S1-I1,"Holt-Winters bias, fold 1",1.93,1.93
