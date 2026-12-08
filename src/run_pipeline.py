@@ -12,6 +12,7 @@ from sklearn.preprocessing import StandardScaler
 
 import data_prep
 from folds import make_folds
+import features as feat
 import grouping
 import models
 from config import (DAILY_FILE, DEV_END, FIGURES, FUTURE, GROUP_MIN_ARI, HOLDOUT, ITEMS, LIMITED_GROUP,
@@ -191,4 +192,83 @@ print('Holt-Winters seasonal type chosen by AICc:', hw_choice.to_dict())
 sarima_details = details_table[details_table['method'] == 'sarima']
 print(sarima_details[['fold', 'series', 'd', 'D', 'order', 'seasonal_order', 'aic', 'ljung_box_p']].round(3).to_string(
     index=False))
+
+# 5. LightGBM on per-series lag, shifted rolling and calendar features
+print('\n=== 5. LightGBM ===')
+future_rows = pd.DataFrame([{'series': sid, 'month': month, 'units': np.nan, 'store': sid[:2], 'item': sid[3:]}
+                            for sid in monthly.columns for month in FUTURE])
+long_extended = pd.concat([long, future_rows], ignore_index=True)
+history_features = feat.add_history_features(long_extended)
+supervised = {target: feat.make_supervised(history_features, target) for target in ('level', 'yoy')}
+
+
+def fallback_forecast(used, history, months):
+    if used is None:
+        return np.full(len(months), np.nan)
+    return (models.naive if used == 'naive' else models.seasonal_naive)(history, months).to_numpy()
+
+
+def run_lightgbm(period, fold, train_end, months, target, method_name):
+    assert train_end < months.min(), 'history must end before the forecast window starts'
+    rows_all = supervised[target]
+    train = feat.training_rows(rows_all, train_end)
+    assert train['target_month'].max() <= train_end
+    model = feat.fit_lightgbm(train)
+    origin_rows = rows_all[rows_all['month'] == months[0]].set_index('series')
+    frames = []
+    for sid in monthly.columns:
+        history = history_of(sid, train_end)
+        frame = base_row(period, fold, method_name, sid, months, history, monthly[sid].reindex(months))
+        used = models.history_rule(history, 'lightgbm')
+        if used == 'lightgbm':
+            rows = origin_rows.loc[[sid]].sort_values('h')
+            assert (rows['target_month'].to_numpy() == months.to_numpy()).all()
+            frame['forecast'] = feat.predict_lightgbm(model, rows, target).to_numpy()
+        else:
+            frame['forecast'] = fallback_forecast(used, history, months)
+        frame['used_method'] = 'lightgbm' if used == 'lightgbm' else used
+        frame['model_lower'] = frame['model_upper'] = np.nan
+        frames.append(frame)
+    return pd.concat(frames, ignore_index=True), len(train)
+
+
+lgbm_parts = []
+for f in folds:
+    months = pd.date_range(f['test_start'], f['test_end'], freq='MS')
+    for target in ('level', 'yoy'):
+        frame, n_train = run_lightgbm('backtest', f['fold'], f['train_end'], months, target, f'lightgbm_{target}')
+        lgbm_parts.append(frame)
+        print(f"Fold {f['fold']} target {target}: {n_train:,} training rows")
+lgbm_backtest = pd.concat(lgbm_parts, ignore_index=True)
+
+
+def geometric_mean(values):
+    return float(np.exp(np.log(values).mean()))
+
+
+snaive_rows = backtest[backtest['method'] == 'seasonal_naive'].set_index(['fold', 'series', 'month'])
+
+
+def with_snaive_error(errors):
+    base = snaive_rows.loc[pd.MultiIndex.from_frame(errors[['fold', 'series', 'month']])]
+    return errors.assign(snaive_error=base['forecast'].to_numpy() - base['actual'].to_numpy())
+
+
+target_rows = []
+for target in ('level', 'yoy'):
+    rows = lgbm_backtest[(lgbm_backtest['method'] == f'lightgbm_{target}') & (lgbm_backtest['used_method'] == 'lightgbm')]
+    errors = with_snaive_error(rows.assign(error=rows['forecast'] - rows['actual']))
+    by_series = errors.groupby('series')
+    mae_ratio = by_series['error'].apply(lambda e: e.abs().mean()) / by_series['snaive_error'].apply(lambda e: e.abs().mean())
+    target_rows.append({'target': target, 'mean_scaled_bias': (errors['error'] / errors['scale']).mean(),
+                        'snaive_mean_scaled_bias': (errors['snaive_error'] / errors['scale']).mean(),
+                        'geo_mean_mae_ratio': geometric_mean(mae_ratio), 'forecasts': len(errors)})
+target_table = pd.DataFrame(target_rows)
+lgbm_target = target_table.loc[target_table['mean_scaled_bias'].abs().idxmin(), 'target']
+target_table['chosen'] = target_table['target'] == lgbm_target
+save_csv(target_table, 'lightgbm_target_comparison.csv')
+print(target_table.round(4).to_string(index=False))
+print('LightGBM target kept:', lgbm_target)
+lightgbm_chosen = lgbm_backtest[lgbm_backtest['method'] == f'lightgbm_{lgbm_target}'].assign(method='lightgbm')
+backtest = pd.concat([backtest, lightgbm_chosen], ignore_index=True)
 print(f'Run time: {time.time() - start:.1f} seconds')

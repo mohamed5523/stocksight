@@ -55,6 +55,10 @@ MIN_SARIMA_SERIES = 6
 LIMITED_GROUP = 'Limited history'
 
 # models
+LGBM_PARAMS = {'n_estimators': 300, 'learning_rate': 0.05, 'num_leaves': 15, 'min_child_samples': 20,
+               'random_state': SEED, 'deterministic': True, 'force_row_wise': True, 'verbose': -1}
+LAGS = range(1, 13)
+ROLL_WINDOWS = (3, 6, 12)
 SARIMA_MAX_PQ = 2
 ADF_ALPHA = 0.05
 SEASONAL_STRENGTH_MIN = 0.3
