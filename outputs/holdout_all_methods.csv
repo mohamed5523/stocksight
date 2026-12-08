@@ -1,20 +1,20 @@
 level,method,fold,group,series,status,used_method,limited_history,n_series,n_months,mae,smape,bias,mape,mae_ratio_snaive,coverage,mean_width
-group,naive,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,126.32,18.89,10.52,19.02,1.847,0.908,623.42
-group,seasonal_naive,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,68.4,10.86,-37.55,10.46,1.0,0.917,292.4
-group,holt_winters,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,63.85,9.52,-26.22,9.27,0.933,0.917,309.37
-group,naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,2.17,132.22,-1.83,,1.625,0.4,1.45
-group,seasonal_naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,1.33,73.8,-0.13,,1.0,0.3,0.93
-group,holt_winters,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,1.07,87.3,-0.02,,0.801,0.3,1.09
+group,naive,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,126.32,18.89,10.52,19.02,1.847,0.825,405.27
+group,seasonal_naive,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,68.4,10.86,-37.55,10.46,1.0,0.775,209.1
+group,holt_winters,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,63.85,9.52,-26.22,9.27,0.933,0.733,171.95
+group,naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,2.17,132.22,-1.83,,1.625,0.767,4.6
+group,seasonal_naive,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,1.33,73.8,-0.13,,1.0,0.8,4.1
+group,holt_winters,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,1.07,87.3,-0.02,,0.801,0.867,3.46
 group,sarima,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,3,18,1.15,74.44,0.09,,0.898,0.889,3.72
-group,naive,holdout,Limited history,all,scored,,True,5,30,119.47,20.38,58.93,23.73,0.722,0.867,422.37
+group,naive,holdout,Limited history,all,scored,,True,5,30,119.47,20.38,58.93,23.73,0.722,0.567,339.48
 group,seasonal_naive,holdout,Limited history,all,scored,,True,5,30,165.43,35.03,-161.23,26.12,1.0,0.5,198.1
 group,holt_winters,holdout,Limited history,all,scored,,True,5,30,165.43,35.03,-161.23,26.12,1.0,0.5,198.1
 group,sarima,holdout,Fast movers with a strong yearly pattern,all,scored,,False,3,18,44.43,8.08,-19.9,7.96,0.917,0.889,135.06
-group,lightgbm,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,61.94,9.53,-16.33,9.47,0.906,0.942,299.84
-group,lightgbm,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,1.14,102.88,0.07,,0.857,0.4,1.02
+group,lightgbm,holdout,Fast movers with a strong yearly pattern,all,scored,,False,20,120,61.94,9.53,-16.33,9.47,0.906,0.775,200.85
+group,lightgbm,holdout,Slow movers with a strong yearly pattern and months with zero sales,all,scored,,False,5,30,1.14,102.88,0.07,,0.857,0.867,4.55
 group,lightgbm,holdout,Limited history,all,scored,,True,5,30,165.43,35.03,-161.23,26.12,1.0,0.5,198.1
-all,naive,holdout,all,all,scored,,True,30,180,104.48,38.03,16.53,,1.424,0.817,486.25
-all,seasonal_naive,holdout,all,all,scored,,True,30,180,73.39,25.38,-51.93,,1.0,0.744,228.1
-all,holt_winters,holdout,all,all,scored,,True,30,180,70.32,26.73,-44.36,,0.958,0.744,239.45
+all,naive,holdout,all,all,scored,,True,30,180,104.48,38.03,16.53,,1.424,0.772,327.53
+all,seasonal_naive,holdout,all,all,scored,,True,30,180,73.39,25.38,-51.93,,1.0,0.733,173.1
+all,holt_winters,holdout,all,all,scored,,True,30,180,70.32,26.73,-44.36,,0.958,0.717,148.23
 all,sarima,holdout,all,all,scored,,False,6,36,22.79,41.26,-9.91,,0.917,0.889,69.39
-all,lightgbm,holdout,all,all,scored,,True,30,180,69.06,29.34,-37.75,,0.941,0.778,233.08
+all,lightgbm,holdout,all,all,scored,,True,30,180,69.06,29.34,-37.75,,0.941,0.744,167.67

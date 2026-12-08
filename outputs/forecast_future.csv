@@ -1,181 +1,181 @@
 series,store,item,item_name,group,month,forecast,lower_80,upper_80,method_used,limited_history,history_months
-S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,1157.16,864.19,1392.05,holt_winters,False,60
-S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,1159.81,866.84,1394.7,holt_winters,False,60
-S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,1240.65,947.68,1475.54,holt_winters,False,60
-S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,1141.36,848.39,1376.25,holt_winters,False,60
-S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,1185.4,892.43,1420.29,holt_winters,False,60
-S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,1154.09,861.13,1388.99,holt_winters,False,60
-S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,790.2,508.53,1016.04,holt_winters,False,60
-S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,772.34,490.67,998.18,holt_winters,False,60
-S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,922.31,640.64,1148.15,holt_winters,False,60
-S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,1040.89,759.22,1266.73,holt_winters,False,60
-S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,1241.04,959.37,1466.87,holt_winters,False,60
-S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,1429.29,1147.62,1655.12,holt_winters,False,60
-S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,615.74,482.7,722.41,holt_winters,False,60
-S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,504.16,371.12,610.82,holt_winters,False,60
-S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,603.77,470.73,710.43,holt_winters,False,60
-S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,493.91,360.87,600.58,holt_winters,False,60
-S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,452.74,319.7,559.41,holt_winters,False,60
-S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,362.3,229.27,468.97,holt_winters,False,60
-S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,281.97,207.23,341.88,holt_winters,False,60
-S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,255.22,180.49,315.14,holt_winters,False,60
-S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,258.39,183.66,318.31,holt_winters,False,60
-S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,269.36,194.63,329.28,holt_winters,False,60
-S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,267.76,193.03,327.68,holt_winters,False,60
-S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,265.49,190.76,325.41,holt_winters,False,60
-S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,5.53,4.76,6.14,holt_winters,False,60
-S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,3.71,2.95,4.32,holt_winters,False,60
-S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,4.7,3.93,5.31,holt_winters,False,60
-S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,2.48,1.72,3.1,holt_winters,False,60
-S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,1.27,0.51,1.89,holt_winters,False,60
-S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,0.46,0.0,1.08,holt_winters,False,60
-S1-I6,S1,I6,Iced coffee can,Limited history,2024-01-01,396.0,277.54,548.13,seasonal_naive,True,18
-S1-I6,S1,I6,Iced coffee can,Limited history,2024-02-01,401.0,282.54,553.13,seasonal_naive,True,18
-S1-I6,S1,I6,Iced coffee can,Limited history,2024-03-01,468.0,349.54,620.13,seasonal_naive,True,18
-S1-I6,S1,I6,Iced coffee can,Limited history,2024-04-01,589.0,470.54,741.13,seasonal_naive,True,18
-S1-I6,S1,I6,Iced coffee can,Limited history,2024-05-01,665.0,546.54,817.13,seasonal_naive,True,18
-S1-I6,S1,I6,Iced coffee can,Limited history,2024-06-01,591.0,472.54,743.13,seasonal_naive,True,18
-S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,846.4,628.09,1021.42,holt_winters,False,60
-S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,847.38,629.07,1022.41,holt_winters,False,60
-S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,911.95,693.64,1086.98,holt_winters,False,60
-S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,859.72,641.41,1034.75,holt_winters,False,60
-S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,863.55,645.25,1038.58,holt_winters,False,60
-S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,785.4,567.1,960.43,holt_winters,False,60
-S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,499.47,303.13,656.89,holt_winters,False,60
-S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,458.56,262.22,615.98,holt_winters,False,60
-S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,606.44,410.1,763.86,holt_winters,False,60
-S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,728.47,532.13,885.89,holt_winters,False,60
-S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,928.17,731.83,1085.59,holt_winters,False,60
-S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,942.39,746.05,1099.81,holt_winters,False,60
-S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,419.16,323.21,496.09,holt_winters,False,60
-S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,378.81,282.85,455.74,holt_winters,False,60
-S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,422.05,326.1,498.98,holt_winters,False,60
-S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,340.89,244.94,417.82,holt_winters,False,60
-S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,309.33,213.38,386.26,holt_winters,False,60
-S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,264.75,168.8,341.69,holt_winters,False,60
-S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,213.57,156.35,259.45,holt_winters,False,60
-S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,203.08,145.85,248.96,holt_winters,False,60
-S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,204.01,146.78,249.89,holt_winters,False,60
-S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,205.9,148.67,251.78,holt_winters,False,60
-S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,204.89,147.66,250.77,holt_winters,False,60
-S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,199.66,142.44,245.54,holt_winters,False,60
-S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,2.29,1.75,2.72,holt_winters,False,60
-S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,2.07,1.53,2.5,holt_winters,False,60
-S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,2.42,1.88,2.85,holt_winters,False,60
-S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,2.33,1.79,2.77,holt_winters,False,60
-S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,0.83,0.29,1.26,holt_winters,False,60
-S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,0.0,0.0,0.43,holt_winters,False,60
-S2-I6,S2,I6,Iced coffee can,Limited history,2024-01-01,274.0,183.3,390.49,seasonal_naive,True,18
-S2-I6,S2,I6,Iced coffee can,Limited history,2024-02-01,230.0,139.3,346.49,seasonal_naive,True,18
-S2-I6,S2,I6,Iced coffee can,Limited history,2024-03-01,380.0,289.3,496.49,seasonal_naive,True,18
-S2-I6,S2,I6,Iced coffee can,Limited history,2024-04-01,397.0,306.3,513.49,seasonal_naive,True,18
-S2-I6,S2,I6,Iced coffee can,Limited history,2024-05-01,502.0,411.3,618.49,seasonal_naive,True,18
-S2-I6,S2,I6,Iced coffee can,Limited history,2024-06-01,497.0,406.3,613.49,seasonal_naive,True,18
-S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,1591.2,1185.56,1916.43,holt_winters,False,60
-S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,1567.73,1162.09,1892.96,holt_winters,False,60
-S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,1756.94,1351.3,2082.17,holt_winters,False,60
-S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,1606.72,1201.08,1931.95,holt_winters,False,60
-S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,1722.44,1316.8,2047.67,holt_winters,False,60
-S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,1551.72,1146.08,1876.95,holt_winters,False,60
-S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,891.71,525.56,1185.28,holt_winters,False,60
-S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,895.96,529.81,1189.53,holt_winters,False,60
-S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,1141.66,775.51,1435.23,holt_winters,False,60
-S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,1353.28,987.13,1646.84,holt_winters,False,60
-S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,1673.42,1307.28,1966.99,holt_winters,False,60
-S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,1812.98,1446.83,2106.55,holt_winters,False,60
-S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,799.16,620.4,942.49,holt_winters,False,60
-S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,783.2,604.43,926.53,holt_winters,False,60
-S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,758.14,579.38,901.47,holt_winters,False,60
-S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,645.31,466.55,788.64,holt_winters,False,60
-S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,590.59,411.82,733.92,holt_winters,False,60
-S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,517.31,338.54,660.64,holt_winters,False,60
-S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,407.92,303.03,492.02,holt_winters,False,60
-S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,330.05,225.17,414.15,holt_winters,False,60
-S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,390.88,285.99,474.97,holt_winters,False,60
-S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,368.67,263.78,452.76,holt_winters,False,60
-S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,387.75,282.86,471.84,holt_winters,False,60
-S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,360.63,255.74,444.73,holt_winters,False,60
-S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,6.88,5.84,7.71,holt_winters,False,60
-S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,6.84,5.8,7.67,holt_winters,False,60
-S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,6.4,5.37,7.23,holt_winters,False,60
-S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,5.17,4.14,6.0,holt_winters,False,60
-S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,2.35,1.31,3.18,holt_winters,False,60
-S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,0.73,0.0,1.56,holt_winters,False,60
-S3-I6,S3,I6,Iced coffee can,Limited history,2024-01-01,544.0,379.08,755.8,seasonal_naive,True,18
-S3-I6,S3,I6,Iced coffee can,Limited history,2024-02-01,494.0,329.08,705.8,seasonal_naive,True,18
-S3-I6,S3,I6,Iced coffee can,Limited history,2024-03-01,562.0,397.08,773.8,seasonal_naive,True,18
-S3-I6,S3,I6,Iced coffee can,Limited history,2024-04-01,702.0,537.08,913.8,seasonal_naive,True,18
-S3-I6,S3,I6,Iced coffee can,Limited history,2024-05-01,806.0,641.08,1017.8,seasonal_naive,True,18
-S3-I6,S3,I6,Iced coffee can,Limited history,2024-06-01,1024.0,859.08,1235.8,seasonal_naive,True,18
-S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,656.42,491.58,788.58,holt_winters,False,60
-S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,645.6,480.76,777.76,holt_winters,False,60
-S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,710.04,545.2,842.2,holt_winters,False,60
-S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,673.27,508.44,805.43,holt_winters,False,60
-S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,685.44,520.6,817.6,holt_winters,False,60
-S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,629.28,464.45,761.44,holt_winters,False,60
-S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,376.96,224.05,499.55,holt_winters,False,60
-S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,404.15,251.25,526.75,holt_winters,False,60
-S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,499.81,346.9,622.41,holt_winters,False,60
-S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,612.24,459.33,734.84,holt_winters,False,60
-S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,737.44,584.53,860.04,holt_winters,False,60
-S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,790.36,637.45,912.96,holt_winters,False,60
-S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,327.46,254.91,385.63,holt_winters,False,60
-S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,301.19,228.64,359.36,holt_winters,False,60
-S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,298.43,225.88,356.6,holt_winters,False,60
-S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,269.99,197.44,328.16,holt_winters,False,60
-S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,270.68,198.13,328.85,holt_winters,False,60
-S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,219.09,146.54,277.26,holt_winters,False,60
-S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,170.68,126.62,206.01,holt_winters,False,60
-S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,158.79,114.73,194.12,holt_winters,False,60
-S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,150.89,106.83,186.22,holt_winters,False,60
-S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,162.2,118.14,197.53,holt_winters,False,60
-S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,166.3,122.24,201.63,holt_winters,False,60
-S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,150.82,106.76,186.15,holt_winters,False,60
-S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,2.98,2.48,3.38,holt_winters,False,60
-S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,2.17,1.67,2.56,holt_winters,False,60
-S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,2.76,2.26,3.15,holt_winters,False,60
-S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,1.75,1.25,2.14,holt_winters,False,60
-S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,0.54,0.04,0.93,holt_winters,False,60
-S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,0.73,0.23,1.12,holt_winters,False,60
-S4-I6,S4,I6,Iced coffee can,Limited history,2024-01-01,181.0,114.13,266.87,seasonal_naive,True,18
-S4-I6,S4,I6,Iced coffee can,Limited history,2024-02-01,208.0,141.13,293.87,seasonal_naive,True,18
-S4-I6,S4,I6,Iced coffee can,Limited history,2024-03-01,259.0,192.13,344.87,seasonal_naive,True,18
-S4-I6,S4,I6,Iced coffee can,Limited history,2024-04-01,260.0,193.13,345.87,seasonal_naive,True,18
-S4-I6,S4,I6,Iced coffee can,Limited history,2024-05-01,381.0,314.13,466.87,seasonal_naive,True,18
-S4-I6,S4,I6,Iced coffee can,Limited history,2024-06-01,364.0,297.13,449.87,seasonal_naive,True,18
-S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,1005.83,744.03,1215.74,holt_winters,False,60
-S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,1017.35,755.55,1227.25,holt_winters,False,60
-S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,1101.08,839.28,1310.99,holt_winters,False,60
-S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,995.43,733.63,1205.33,holt_winters,False,60
-S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,1064.17,802.36,1274.07,holt_winters,False,60
-S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,937.6,675.79,1147.5,holt_winters,False,60
-S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,623.8,381.48,818.08,holt_winters,False,60
-S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,558.82,316.51,753.1,holt_winters,False,60
-S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,754.14,511.82,948.42,holt_winters,False,60
-S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,874.5,632.18,1068.78,holt_winters,False,60
-S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,1207.48,965.16,1401.76,holt_winters,False,60
-S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,1110.18,867.87,1304.46,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,506.18,395.73,594.73,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,481.13,370.68,569.68,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,455.47,345.03,544.03,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,413.85,303.4,502.4,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,368.6,258.15,457.15,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,315.84,205.4,404.4,holt_winters,False,60
-S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,233.11,164.38,288.21,holt_winters,False,60
-S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,221.04,152.32,276.14,holt_winters,False,60
-S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,249.58,180.85,304.68,holt_winters,False,60
-S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,215.51,146.78,270.61,holt_winters,False,60
-S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,228.44,159.72,283.54,holt_winters,False,60
-S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,238.98,170.25,294.08,holt_winters,False,60
-S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,4.81,4.27,5.24,holt_winters,False,60
-S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,4.79,4.25,5.22,holt_winters,False,60
-S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,3.77,3.23,4.2,holt_winters,False,60
-S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,2.75,2.21,3.18,holt_winters,False,60
-S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,2.34,1.8,2.77,holt_winters,False,60
-S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,1.12,0.58,1.55,holt_winters,False,60
-S5-I6,S5,I6,Iced coffee can,Limited history,2024-01-01,322.0,216.27,457.79,seasonal_naive,True,18
-S5-I6,S5,I6,Iced coffee can,Limited history,2024-02-01,289.0,183.27,424.79,seasonal_naive,True,18
-S5-I6,S5,I6,Iced coffee can,Limited history,2024-03-01,352.0,246.27,487.79,seasonal_naive,True,18
-S5-I6,S5,I6,Iced coffee can,Limited history,2024-04-01,479.0,373.27,614.79,seasonal_naive,True,18
-S5-I6,S5,I6,Iced coffee can,Limited history,2024-05-01,583.0,477.27,718.79,seasonal_naive,True,18
-S5-I6,S5,I6,Iced coffee can,Limited history,2024-06-01,615.0,509.27,750.79,seasonal_naive,True,18
+S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,1157.16,1026.83,1337.93,holt_winters,False,60
+S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,1159.81,1029.48,1340.58,holt_winters,False,60
+S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,1240.65,1110.32,1421.42,holt_winters,False,60
+S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,1141.36,1011.03,1322.13,holt_winters,False,60
+S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,1185.4,1055.07,1366.17,holt_winters,False,60
+S1-I1,S1,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,1154.09,1023.76,1334.87,holt_winters,False,60
+S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,790.2,664.89,964.0,holt_winters,False,60
+S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,772.34,647.04,946.14,holt_winters,False,60
+S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,922.31,797.01,1096.12,holt_winters,False,60
+S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,1040.89,915.59,1214.7,holt_winters,False,60
+S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,1241.04,1115.73,1414.84,holt_winters,False,60
+S1-I2,S1,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,1429.29,1303.98,1603.09,holt_winters,False,60
+S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,615.74,556.56,697.83,holt_winters,False,60
+S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,504.16,444.97,586.25,holt_winters,False,60
+S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,603.77,544.58,685.86,holt_winters,False,60
+S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,493.91,434.73,576.0,holt_winters,False,60
+S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,452.74,393.56,534.83,holt_winters,False,60
+S1-I3,S1,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,362.3,303.12,444.39,holt_winters,False,60
+S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,281.97,248.72,328.08,holt_winters,False,60
+S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,255.22,221.98,301.34,holt_winters,False,60
+S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,258.39,225.14,304.5,holt_winters,False,60
+S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,269.36,236.11,315.47,holt_winters,False,60
+S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,267.76,234.52,313.88,holt_winters,False,60
+S1-I4,S1,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,265.49,232.25,311.61,holt_winters,False,60
+S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,5.53,2.7,7.6,holt_winters,False,60
+S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,3.71,0.89,5.78,holt_winters,False,60
+S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,4.7,1.87,6.77,holt_winters,False,60
+S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,2.48,0.0,4.55,holt_winters,False,60
+S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,1.27,0.0,3.34,holt_winters,False,60
+S1-I5,S1,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,0.46,0.0,2.53,holt_winters,False,60
+S1-I6,S1,I6,Iced coffee can,Limited history,2024-01-01,396.0,384.47,931.15,seasonal_naive,True,18
+S1-I6,S1,I6,Iced coffee can,Limited history,2024-02-01,401.0,389.47,936.15,seasonal_naive,True,18
+S1-I6,S1,I6,Iced coffee can,Limited history,2024-03-01,468.0,456.47,1003.15,seasonal_naive,True,18
+S1-I6,S1,I6,Iced coffee can,Limited history,2024-04-01,589.0,577.47,1124.15,seasonal_naive,True,18
+S1-I6,S1,I6,Iced coffee can,Limited history,2024-05-01,665.0,653.47,1200.15,seasonal_naive,True,18
+S1-I6,S1,I6,Iced coffee can,Limited history,2024-06-01,591.0,579.47,1126.15,seasonal_naive,True,18
+S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,846.4,749.28,981.1,holt_winters,False,60
+S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,847.38,750.26,982.08,holt_winters,False,60
+S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,911.95,814.83,1046.65,holt_winters,False,60
+S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,859.72,762.6,994.42,holt_winters,False,60
+S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,863.55,766.44,998.25,holt_winters,False,60
+S2-I1,S2,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,785.4,688.29,920.1,holt_winters,False,60
+S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,499.47,412.12,620.62,holt_winters,False,60
+S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,458.56,371.22,579.71,holt_winters,False,60
+S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,606.44,519.1,727.59,holt_winters,False,60
+S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,728.47,641.12,849.62,holt_winters,False,60
+S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,928.17,840.83,1049.32,holt_winters,False,60
+S2-I2,S2,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,942.39,855.05,1063.54,holt_winters,False,60
+S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,419.16,376.48,478.37,holt_winters,False,60
+S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,378.81,336.12,438.01,holt_winters,False,60
+S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,422.05,379.36,481.26,holt_winters,False,60
+S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,340.89,298.21,400.1,holt_winters,False,60
+S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,309.33,266.64,368.54,holt_winters,False,60
+S2-I3,S2,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,264.75,222.07,323.96,holt_winters,False,60
+S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,213.57,188.12,248.88,holt_winters,False,60
+S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,203.08,177.62,238.39,holt_winters,False,60
+S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,204.01,178.55,239.32,holt_winters,False,60
+S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,205.9,180.44,241.21,holt_winters,False,60
+S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,204.89,179.43,240.2,holt_winters,False,60
+S2-I4,S2,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,199.66,174.2,234.97,holt_winters,False,60
+S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,2.29,0.29,3.75,holt_winters,False,60
+S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,2.07,0.08,3.53,holt_winters,False,60
+S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,2.42,0.42,3.88,holt_winters,False,60
+S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,2.33,0.34,3.79,holt_winters,False,60
+S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,0.83,0.0,2.29,holt_winters,False,60
+S2-I5,S2,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,0.0,0.0,1.46,holt_winters,False,60
+S2-I6,S2,I6,Iced coffee can,Limited history,2024-01-01,274.0,265.17,683.78,seasonal_naive,True,18
+S2-I6,S2,I6,Iced coffee can,Limited history,2024-02-01,230.0,221.17,639.78,seasonal_naive,True,18
+S2-I6,S2,I6,Iced coffee can,Limited history,2024-03-01,380.0,371.17,789.78,seasonal_naive,True,18
+S2-I6,S2,I6,Iced coffee can,Limited history,2024-04-01,397.0,388.17,806.78,seasonal_naive,True,18
+S2-I6,S2,I6,Iced coffee can,Limited history,2024-05-01,502.0,493.17,911.78,seasonal_naive,True,18
+S2-I6,S2,I6,Iced coffee can,Limited history,2024-06-01,497.0,488.17,906.78,seasonal_naive,True,18
+S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,1591.2,1410.75,1841.5,holt_winters,False,60
+S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,1567.73,1387.27,1818.03,holt_winters,False,60
+S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,1756.94,1576.48,2007.24,holt_winters,False,60
+S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,1606.72,1426.26,1857.02,holt_winters,False,60
+S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,1722.44,1541.99,1972.74,holt_winters,False,60
+S3-I1,S3,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,1551.72,1371.27,1802.02,holt_winters,False,60
+S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,891.71,728.83,1117.64,holt_winters,False,60
+S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,895.96,733.07,1121.89,holt_winters,False,60
+S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,1141.66,978.77,1367.59,holt_winters,False,60
+S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,1353.28,1190.39,1579.21,holt_winters,False,60
+S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,1673.42,1510.54,1899.35,holt_winters,False,60
+S3-I2,S3,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,1812.98,1650.09,2038.91,holt_winters,False,60
+S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,799.16,719.64,909.47,holt_winters,False,60
+S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,783.2,703.67,893.5,holt_winters,False,60
+S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,758.14,678.62,868.45,holt_winters,False,60
+S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,645.31,565.78,755.62,holt_winters,False,60
+S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,590.59,511.06,700.89,holt_winters,False,60
+S3-I3,S3,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,517.31,437.78,627.61,holt_winters,False,60
+S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,407.92,361.26,472.64,holt_winters,False,60
+S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,330.05,283.39,394.77,holt_winters,False,60
+S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,390.88,344.22,455.6,holt_winters,False,60
+S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,368.67,322.01,433.39,holt_winters,False,60
+S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,387.75,341.09,452.47,holt_winters,False,60
+S3-I4,S3,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,360.63,313.97,425.35,holt_winters,False,60
+S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,6.88,3.06,9.68,holt_winters,False,60
+S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,6.84,3.02,9.64,holt_winters,False,60
+S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,6.4,2.58,9.2,holt_winters,False,60
+S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,5.17,1.35,7.97,holt_winters,False,60
+S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,2.35,0.0,5.15,holt_winters,False,60
+S3-I5,S3,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,0.73,0.0,3.52,holt_winters,False,60
+S3-I6,S3,I6,Iced coffee can,Limited history,2024-01-01,544.0,527.95,1289.05,seasonal_naive,True,18
+S3-I6,S3,I6,Iced coffee can,Limited history,2024-02-01,494.0,477.95,1239.05,seasonal_naive,True,18
+S3-I6,S3,I6,Iced coffee can,Limited history,2024-03-01,562.0,545.95,1307.05,seasonal_naive,True,18
+S3-I6,S3,I6,Iced coffee can,Limited history,2024-04-01,702.0,685.95,1447.05,seasonal_naive,True,18
+S3-I6,S3,I6,Iced coffee can,Limited history,2024-05-01,806.0,789.95,1551.05,seasonal_naive,True,18
+S3-I6,S3,I6,Iced coffee can,Limited history,2024-06-01,1024.0,1007.95,1769.05,seasonal_naive,True,18
+S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,656.42,583.09,758.13,holt_winters,False,60
+S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,645.6,572.27,747.31,holt_winters,False,60
+S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,710.04,636.71,811.75,holt_winters,False,60
+S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,673.27,599.94,774.98,holt_winters,False,60
+S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,685.44,612.11,787.15,holt_winters,False,60
+S4-I1,S4,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,629.28,555.95,730.99,holt_winters,False,60
+S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,376.96,308.93,471.31,holt_winters,False,60
+S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,404.15,336.13,498.51,holt_winters,False,60
+S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,499.81,431.79,594.16,holt_winters,False,60
+S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,612.24,544.21,706.59,holt_winters,False,60
+S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,737.44,669.42,831.79,holt_winters,False,60
+S4-I2,S4,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,790.36,722.34,884.71,holt_winters,False,60
+S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,327.46,295.19,372.23,holt_winters,False,60
+S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,301.19,268.91,345.96,holt_winters,False,60
+S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,298.43,266.16,343.2,holt_winters,False,60
+S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,269.99,237.72,314.76,holt_winters,False,60
+S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,270.68,238.4,315.44,holt_winters,False,60
+S4-I3,S4,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,219.09,186.82,263.86,holt_winters,False,60
+S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,170.68,151.08,197.87,holt_winters,False,60
+S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,158.79,139.19,185.98,holt_winters,False,60
+S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,150.89,131.29,178.08,holt_winters,False,60
+S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,162.2,142.6,189.39,holt_winters,False,60
+S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,166.3,146.7,193.49,holt_winters,False,60
+S4-I4,S4,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,150.82,131.22,178.01,holt_winters,False,60
+S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,2.98,1.15,4.32,holt_winters,False,60
+S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,2.17,0.34,3.51,holt_winters,False,60
+S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,2.76,0.93,4.1,holt_winters,False,60
+S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,1.75,0.0,3.09,holt_winters,False,60
+S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,0.54,0.0,1.88,holt_winters,False,60
+S4-I5,S4,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,0.73,0.0,2.07,holt_winters,False,60
+S4-I6,S4,I6,Iced coffee can,Limited history,2024-01-01,181.0,174.49,483.09,seasonal_naive,True,18
+S4-I6,S4,I6,Iced coffee can,Limited history,2024-02-01,208.0,201.49,510.09,seasonal_naive,True,18
+S4-I6,S4,I6,Iced coffee can,Limited history,2024-03-01,259.0,252.49,561.09,seasonal_naive,True,18
+S4-I6,S4,I6,Iced coffee can,Limited history,2024-04-01,260.0,253.49,562.09,seasonal_naive,True,18
+S4-I6,S4,I6,Iced coffee can,Limited history,2024-05-01,381.0,374.49,683.09,seasonal_naive,True,18
+S4-I6,S4,I6,Iced coffee can,Limited history,2024-06-01,364.0,357.49,666.09,seasonal_naive,True,18
+S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-01-01,1005.83,889.37,1167.37,holt_winters,False,60
+S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-02-01,1017.35,900.88,1178.89,holt_winters,False,60
+S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-03-01,1101.08,984.61,1262.62,holt_winters,False,60
+S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-04-01,995.43,878.96,1156.97,holt_winters,False,60
+S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-05-01,1064.17,947.7,1225.71,holt_winters,False,60
+S5-I1,S5,I1,Rice 5 kg,Fast movers with a strong yearly pattern,2024-06-01,937.6,821.13,1099.14,holt_winters,False,60
+S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-01-01,623.8,516.0,773.31,holt_winters,False,60
+S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-02-01,558.82,451.03,708.34,holt_winters,False,60
+S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-03-01,754.14,646.34,903.66,holt_winters,False,60
+S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,874.5,766.7,1024.02,holt_winters,False,60
+S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,1207.48,1099.68,1356.99,holt_winters,False,60
+S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,1110.18,1002.39,1259.7,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,506.18,457.04,574.33,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,481.13,432.0,549.28,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,455.47,406.34,523.62,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,413.85,364.71,482.0,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,368.6,319.46,436.74,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,315.84,266.71,383.99,holt_winters,False,60
+S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,233.11,202.54,275.52,holt_winters,False,60
+S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,221.04,190.47,263.45,holt_winters,False,60
+S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,249.58,219.0,291.98,holt_winters,False,60
+S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-04-01,215.51,184.94,257.92,holt_winters,False,60
+S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-05-01,228.44,197.87,270.85,holt_winters,False,60
+S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-06-01,238.98,208.4,281.38,holt_winters,False,60
+S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-01-01,4.81,2.81,6.27,holt_winters,False,60
+S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-02-01,4.79,2.79,6.25,holt_winters,False,60
+S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-03-01,3.77,1.77,5.23,holt_winters,False,60
+S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-04-01,2.75,0.76,4.21,holt_winters,False,60
+S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-05-01,2.34,0.34,3.8,holt_winters,False,60
+S5-I5,S5,I5,Umbrella,Slow movers with a strong yearly pattern and months with zero sales,2024-06-01,1.12,0.0,2.58,holt_winters,False,60
+S5-I6,S5,I6,Iced coffee can,Limited history,2024-01-01,322.0,311.71,799.67,seasonal_naive,True,18
+S5-I6,S5,I6,Iced coffee can,Limited history,2024-02-01,289.0,278.71,766.67,seasonal_naive,True,18
+S5-I6,S5,I6,Iced coffee can,Limited history,2024-03-01,352.0,341.71,829.67,seasonal_naive,True,18
+S5-I6,S5,I6,Iced coffee can,Limited history,2024-04-01,479.0,468.71,956.67,seasonal_naive,True,18
+S5-I6,S5,I6,Iced coffee can,Limited history,2024-05-01,583.0,572.71,1060.67,seasonal_naive,True,18
+S5-I6,S5,I6,Iced coffee can,Limited history,2024-06-01,615.0,604.71,1092.67,seasonal_naive,True,18

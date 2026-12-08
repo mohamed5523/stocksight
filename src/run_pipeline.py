@@ -426,14 +426,17 @@ pooling_scores = []
 for pooling in intervals.POOLING:
     trial = with_model_intervals(intervals.leave_one_fold_out(backtest, backtest_errors, pooling))
     trial = trial[trial['status'].isin(['model', 'fallback']) & (trial['interval_source'] == 'empirical')]
-    overall = coverage(trial['actual'], trial['lower'], trial['upper'])
-    by_group = trial.groupby('group').apply(lambda p: coverage(p['actual'], p['lower'], p['upper']))
+    # judged per method and group, so a pool that suits the big series cannot hide poor coverage on small ones
+    cells = trial.groupby(['method', 'group']).apply(lambda p: coverage(p['actual'], p['lower'], p['upper']))
+    by_group = cells.groupby('group').mean()
     width = trial.groupby('method').apply(lambda p: ((p['upper'] - p['lower']) / p['scale']).mean())
-    pooling_scores.append({'pooling': pooling, 'overall_coverage': overall, 'gap_to_80': abs(overall - INTERVAL_LEVEL),
-                           'mean_scaled_width': width.mean(),
+    pooling_scores.append({'pooling': pooling, 'overall_coverage': coverage(trial['actual'], trial['lower'],
+                                                                            trial['upper']),
+                           'mean_abs_gap_to_80': (cells - INTERVAL_LEVEL).abs().mean(),
+                           'worst_cell_coverage': cells.min(), 'mean_scaled_width': width.mean(),
                            **{f'coverage {g}': v for g, v in by_group.items()}})
 pooling_table = pd.DataFrame(pooling_scores)
-pooling_choice = pooling_table.sort_values(['gap_to_80', 'mean_scaled_width']).iloc[0]['pooling']
+pooling_choice = pooling_table.sort_values(['mean_abs_gap_to_80', 'mean_scaled_width']).iloc[0]['pooling']
 pooling_table['chosen'] = pooling_table['pooling'] == pooling_choice
 save_csv(pooling_table, 'interval_pooling_choice.csv')
 print(pooling_table.round(3).to_string(index=False))
