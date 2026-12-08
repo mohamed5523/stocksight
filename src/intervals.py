@@ -39,10 +39,12 @@ def apply_intervals(forecasts, errors, pooling):
     return out
 
 
-def leave_one_fold_out(forecasts, errors, pooling):
-    """Backtest intervals for fold k use only the errors of the other folds, so no error scores itself."""
-    parts = [apply_intervals(forecasts[forecasts['fold'] == fold], errors[errors['fold'] != fold], pooling)
-             for fold in sorted(forecasts['fold'].unique())]
+def known_before_origin(forecasts, errors, pooling):
+    """Intervals for each window use only errors whose month is before that window's first month."""
+    parts = []
+    for _, part in forecasts.groupby('fold', sort=False):
+        origin = part['month'].min()
+        parts.append(apply_intervals(part, errors[errors['month'] < origin], pooling))
     return pd.concat(parts)
 
 

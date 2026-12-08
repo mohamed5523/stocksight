@@ -1,4 +1,4 @@
 pooling,overall_coverage,mean_abs_gap_to_80,worst_cell_coverage,mean_scaled_width,coverage Fast movers with a strong yearly pattern,coverage Limited history,coverage Slow movers with a strong yearly pattern and months with zero sales,chosen
-all,0.782,0.256,0.244,0.608,0.912,0.633,0.311,False
-horizon,0.771,0.207,0.244,0.558,0.884,0.833,0.297,False
-group,0.777,0.068,0.633,0.723,0.79,0.633,0.772,True
+all,0.795,0.201,0.244,0.63,0.915,0.8,0.311,False
+horizon,0.792,0.241,0.267,0.623,0.901,0.933,0.311,False
+group,0.776,0.039,0.544,0.705,0.791,0.8,0.708,True

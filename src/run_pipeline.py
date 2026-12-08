@@ -16,8 +16,9 @@ import features as feat
 import grouping
 import intervals
 import models
-from config import (CHAMPION_MARGIN, DAILY_FILE, DEV_END, FIGURES, FUTURE, GROUP_MIN_ARI, HOLDOUT, INTERVAL_LEVEL,
-                    ITEMS, LIMITED_GROUP, MIN_MONTHS_MODEL, MIN_SARIMA_SERIES, OUTPUTS, REPORT, SIMPLICITY)
+from config import (CHAMPION_MARGIN, DAILY_FILE, DEV_END, FIGURES, FUTURE, GROUP_MIN_ARI, HOLDOUT, HORIZON,
+                    INTERVAL_LEVEL, ITEMS, LIMITED_GROUP, MIN_MONTHS_MODEL, MIN_SARIMA_SERIES, OUTPUTS, REPORT,
+                    SIMPLICITY)
 from metrics import coverage, scores
 
 UNIT_COLUMNS = {'mae', 'bias', 'smape', 'mape', 'mean_width', 'forecast', 'lower', 'upper', 'lower_80', 'upper_80', 'by_hand',
@@ -421,10 +422,23 @@ def with_model_intervals(frame):
 
 
 print('\n=== 7. Prediction intervals ===')
+# the first fold has no earlier fold, so a window inside its own history gives it errors known at its origin
+calibration_months = pd.date_range(end=fold_table.loc[0, 'train_end'], periods=HORIZON, freq='MS')
+calibration_end = calibration_months[0] - pd.offsets.MonthBegin(1)
+calibration, calibration_details = run_classical('calibration', 0, calibration_end, calibration_months,
+                                                 ['naive', 'seasonal_naive', 'holt_winters'])
+calibration_lgbm, _ = run_lightgbm('calibration', 0, calibration_end, calibration_months, lgbm_target, 'lightgbm')
+calibration = add_status(pd.concat([calibration, calibration_lgbm], ignore_index=True))
+calibration_columns = ['period', 'fold', 'method', 'series', 'group', 'month', 'h', 'actual', 'forecast', 'used_method',
+                       'status', 'limited_history', 'history_months', 'scale']
+save_csv(calibration[calibration_columns].sort_values(['method', 'series', 'month']), 'calibration_forecasts.csv')
+print(f'Calibration window {calibration_months[0]:%Y-%m} to {calibration_months[-1]:%Y-%m}, '
+      f'history up to {calibration_end:%Y-%m}:', calibration[calibration['h'] == 1]['status'].value_counts().to_dict())
 backtest_errors = intervals.own_errors(backtest)
+interval_errors = pd.concat([intervals.own_errors(calibration), backtest_errors], ignore_index=True)
 pooling_scores = []
 for pooling in intervals.POOLING:
-    trial = with_model_intervals(intervals.leave_one_fold_out(backtest, backtest_errors, pooling))
+    trial = with_model_intervals(intervals.known_before_origin(backtest, interval_errors, pooling))
     trial = trial[trial['status'].isin(['model', 'fallback']) & (trial['interval_source'] == 'empirical')]
     # judged per method and group, so a pool that suits the big series cannot hide poor coverage on small ones
     cells = trial.groupby(['method', 'group']).apply(lambda p: coverage(p['actual'], p['lower'], p['upper']))
@@ -448,7 +462,7 @@ spread['scaled_width'] = spread['q_high'] - spread['q_low']
 save_csv(spread, 'residual_spread_by_horizon.csv', index=True)
 print('Scaled 80% residual range by horizon step:')
 print(spread['scaled_width'].unstack().round(3).to_string())
-backtest = with_model_intervals(intervals.leave_one_fold_out(backtest, backtest_errors, pooling_choice))
+backtest = with_model_intervals(intervals.known_before_origin(backtest, interval_errors, pooling_choice))
 assert (backtest['lower'].dropna() <= backtest['upper'].dropna()).all()
 interval_backtest = interval_rows(backtest, 'backtest')
 forecast_columns = ['period', 'fold', 'method', 'series', 'group', 'month', 'h', 'actual', 'forecast', 'lower', 'upper',
@@ -461,7 +475,8 @@ holdout, holdout_details = run_classical('holdout', 'holdout', DEV_END, HOLDOUT,
                                          ['naive', 'seasonal_naive', 'holt_winters', 'sarima'])
 holdout_lgbm, _ = run_lightgbm('holdout', 'holdout', DEV_END, HOLDOUT, lgbm_target, 'lightgbm')
 holdout = add_status(pd.concat([holdout, holdout_lgbm], ignore_index=True))
-holdout = with_model_intervals(intervals.apply_intervals(holdout, backtest_errors, pooling_choice))
+assert interval_errors['month'].max() < HOLDOUT.min()
+holdout = with_model_intervals(intervals.apply_intervals(holdout, interval_errors, pooling_choice))
 assert (holdout['lower'] <= holdout['upper']).all()
 holdout_metrics = metrics_table(holdout)
 save_csv(holdout[forecast_columns].sort_values(['method', 'series', 'month']), 'holdout_forecasts.csv')
@@ -497,7 +512,7 @@ if champion == 'lightgbm':
 else:
     future, future_details = run_classical('future', 'future', last_month, FUTURE, [champion])
     holdout_details += future_details
-all_errors = pd.concat([backtest_errors, intervals.own_errors(holdout)], ignore_index=True)
+all_errors = pd.concat([interval_errors, intervals.own_errors(holdout)], ignore_index=True)
 future = intervals.apply_intervals(future, all_errors, pooling_choice)
 assert (future['lower'] <= future['forecast']).all() and (future['forecast'] <= future['upper']).all()
 assert future['forecast'].notna().all() and len(future) == len(monthly.columns) * len(FUTURE)
@@ -508,7 +523,8 @@ forecast_future = forecast_future.rename(columns={'lower': 'lower_80', 'upper': 
 save_csv(forecast_future, 'forecast_future.csv')
 print(forecast_future.groupby(['method_used', 'limited_history']).size().to_string())
 print(forecast_future.head(6).to_string(index=False))
-save_csv(pd.concat([details_table, pd.DataFrame(holdout_details)], ignore_index=True), 'model_fit_details.csv')
+save_csv(pd.concat([details_table, pd.DataFrame(calibration_details + holdout_details)], ignore_index=True),
+         'model_fit_details.csv')
 warnings_table = pd.DataFrame(fit_notes)
 warnings_table.to_csv(OUTPUTS / 'fit_warnings.csv', index=False)
 print('Fitting warnings recorded:')
