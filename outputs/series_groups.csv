@@ -1,0 +1,26 @@
+,mean_monthly_units,log_mean_level,cv,zero_share,seasonal_strength,group,group_name
+S1-I1,971.17,2.988,0.104,0.0,0.713,1,Fast movers with a strong yearly pattern
+S1-I2,845.53,2.928,0.294,0.0,0.953,1,Fast movers with a strong yearly pattern
+S1-I3,448.11,2.652,0.167,0.0,0.926,1,Fast movers with a strong yearly pattern
+S1-I4,261.5,2.419,0.113,0.0,0.326,1,Fast movers with a strong yearly pattern
+S1-I5,2.72,0.571,0.733,0.194,0.674,2,Slow movers with a strong yearly pattern and months with zero sales
+S2-I1,753.25,2.878,0.11,0.0,0.872,1,Fast movers with a strong yearly pattern
+S2-I2,637.92,2.805,0.262,0.0,0.975,1,Fast movers with a strong yearly pattern
+S2-I3,342.89,2.536,0.181,0.0,0.858,1,Fast movers with a strong yearly pattern
+S2-I4,198.31,2.3,0.123,0.0,0.53,1,Fast movers with a strong yearly pattern
+S2-I5,2.11,0.493,1.061,0.278,0.65,2,Slow movers with a strong yearly pattern and months with zero sales
+S3-I1,1338.94,3.127,0.098,0.0,0.83,1,Fast movers with a strong yearly pattern
+S3-I2,1138.14,3.057,0.28,0.0,0.943,1,Fast movers with a strong yearly pattern
+S3-I3,607.03,2.784,0.168,0.0,0.895,1,Fast movers with a strong yearly pattern
+S3-I4,343.53,2.537,0.116,0.0,0.81,1,Fast movers with a strong yearly pattern
+S3-I5,4.06,0.704,0.764,0.194,0.87,2,Slow movers with a strong yearly pattern and months with zero sales
+S4-I1,531.25,2.726,0.102,0.0,0.884,1,Fast movers with a strong yearly pattern
+S4-I2,478.5,2.681,0.265,0.0,0.966,1,Fast movers with a strong yearly pattern
+S4-I3,237.53,2.378,0.174,0.0,0.924,1,Fast movers with a strong yearly pattern
+S4-I4,139.97,2.149,0.121,0.0,0.688,1,Fast movers with a strong yearly pattern
+S4-I5,1.31,0.363,1.049,0.361,0.684,2,Slow movers with a strong yearly pattern and months with zero sales
+S5-I1,878.22,2.944,0.11,0.0,0.811,1,Fast movers with a strong yearly pattern
+S5-I2,742.28,2.871,0.274,0.0,0.951,1,Fast movers with a strong yearly pattern
+S5-I3,401.53,2.605,0.204,0.0,0.95,1,Fast movers with a strong yearly pattern
+S5-I4,232.75,2.369,0.136,0.0,0.676,1,Fast movers with a strong yearly pattern
+S5-I5,2.42,0.534,0.847,0.222,0.705,2,Slow movers with a strong yearly pattern and months with zero sales

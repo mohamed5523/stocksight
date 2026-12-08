@@ -43,3 +43,16 @@ CHAMPION_MARGIN = 0.02
 SIMPLICITY = ['naive', 'seasonal_naive', 'holt_winters', 'lightgbm']
 METHOD_NAMES = {'naive': 'naive', 'seasonal_naive': 'seasonal naive', 'holt_winters': 'Holt-Winters',
                 'sarima': 'SARIMA', 'lightgbm': 'LightGBM'}
+
+# grouping
+GROUP_K_RANGE = range(2, 7)
+GROUP_SEEDS = range(10)
+GROUP_SUBSAMPLES = 20
+GROUP_SUBSAMPLE_FRAC = 0.8
+GROUP_MIN_ARI = 0.8
+FAST_MOVER_UNITS = 50
+MIN_SARIMA_SERIES = 6
+LIMITED_GROUP = 'Limited history'
+
+# models
+SEASONAL_STRENGTH_MIN = 0.3
