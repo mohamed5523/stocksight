@@ -37,6 +37,10 @@ def seasonal_naive(history, months):
     return pd.Series([history.loc[month - pd.DateOffset(months=SEASON)] for month in months], index=months, dtype=float)
 
 
+def not_converged(notes):
+    return {note['fit'] for note in notes if note['warning'].startswith('ConvergenceWarning')}
+
+
 def fit_quietly(fit_function):
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter('always')
@@ -53,11 +57,16 @@ def holt_winters(history, months, seasonal=None):
                                      seasonal_periods=SEASON, initialization_method='estimated')
         fits[option], caught = fit_quietly(model.fit)
         notes += [{'fit': f'seasonal={option}', 'warning': message} for message in caught]
-    chosen = min(fits, key=lambda option: fits[option].aicc)
+    # a fit whose optimiser did not converge is not used; a forced option (the add/mul comparison) is kept as it is
+    usable = list(fits) if seasonal else [o for o in fits if f'seasonal={o}' not in not_converged(notes)]
+    info = {f'aicc_{option}': fits[option].aicc for option in fits}
+    info['not_converged'] = ' '.join(sorted(not_converged(notes)))
+    if not usable:
+        return None, info, [{**note, 'chosen': False} for note in notes]
+    chosen = min(usable, key=lambda option: fits[option].aicc)
     notes = [{**note, 'chosen': note['fit'] == f'seasonal={chosen}'} for note in notes]
     forecast = pd.Series(fits[chosen].forecast(len(months)).to_numpy(), index=months).clip(lower=0)
-    info = {'seasonal': chosen, **{f'aicc_{option}': fits[option].aicc for option in fits}}
-    return forecast, info, notes
+    return forecast, {'seasonal': chosen, **info}, notes
 
 
 def adf_pvalue(values):
@@ -105,7 +114,10 @@ def select_sarima(history):
         fit, caught = fit_quietly(lambda: model.fit(disp=False))
         notes += [{'fit': f'{(p, d, q)}x{(P, D, Q, SEASON)}', 'warning': message} for message in caught]
         results.append((fit.aic, (p, d, q), (P, D, Q, SEASON), fit))
-    aic, order, seasonal_order, fit = min(results, key=lambda row: row[0])
+    usable = [row for row in results if f'{row[1]}x{row[2]}' not in not_converged(notes)]
+    if not usable:
+        return None, {'d': d, 'D': D, 'not_converged': len(results)}, [{**note, 'chosen': False} for note in notes]
+    aic, order, seasonal_order, fit = min(usable, key=lambda row: row[0])
     notes = [{**note, 'chosen': note['fit'] == f'{order}x{seasonal_order}'} for note in notes]
     resid = fit.resid.iloc[d + SEASON * D:]
     lb_lag = min(LJUNG_BOX_LAG, len(resid) // 2)
@@ -114,12 +126,14 @@ def select_sarima(history):
             **{f'adf_p_d{a}_D{b}': value for (a, b), value in sorted(pvalues.items())},
             'shortlist': ' '.join(f'({p},{q})({P},{Q})' for p, q, P, Q in shortlist), 'order': str(order),
             'seasonal_order': str(seasonal_order), 'aic': aic, 'ljung_box_lag': lb_lag, 'ljung_box_p': lb_p,
-            'residuals_white_noise': lb_p > 0.05}
+            'residuals_white_noise': lb_p > 0.05, 'not_converged': len(results) - len(usable)}
     return fit, info, notes
 
 
 def sarima(history, months):
     fit, info, notes = select_sarima(history)
+    if fit is None:
+        return None, None, None, info, notes
     # statsmodels alpha is the share outside the interval, so 1 - 0.80 = 0.2 gives the 80% interval
     frame = fit.get_forecast(steps=len(months)).summary_frame(alpha=1 - INTERVAL_LEVEL)
     forecast = pd.Series(frame['mean'].to_numpy(), index=months).clip(lower=0)

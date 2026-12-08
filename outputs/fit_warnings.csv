@@ -54,10 +54,10 @@ sarima,holdout,S3-I4,"(0, 0, 0)x(1, 1, 1, 12)",EstimationWarning: Non-invertible
 holt_winters,holdout,S5-I1,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,False
 sarima,holdout,S5-I1,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,False
 sarima,holdout,S5-I1,"(0, 0, 1)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,False
-sarima,holdout,S5-I1,"(1, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,False
-sarima,holdout,S5-I1,"(1, 0, 1)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,True
-sarima,holdout,S5-I1,"(1, 0, 1)x(0, 1, 1, 12)",ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals,True
+sarima,holdout,S5-I1,"(1, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,True
+sarima,holdout,S5-I1,"(1, 0, 1)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,False
+sarima,holdout,S5-I1,"(1, 0, 1)x(0, 1, 1, 12)",ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals,False
 sarima,holdout,S5-I1,"(1, 0, 1)x(1, 1, 1, 12)",ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals,False
 holt_winters,holdout,S5-I3,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,False
 sarima,holdout,S5-I5,"(0, 0, 0)x(0, 1, 1, 12)",EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.,True
-holt_winters,future,S5-I3,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,True
+holt_winters,future,S5-I3,seasonal=mul,ConvergenceWarning: Optimization failed to converge. Check mle_retvals.,False

@@ -51,7 +51,7 @@ backtest,horizon,seasonal_naive,80,0.725,161.22,0.307,,6.0,"empirical, pooled by
 holdout,all,holt_winters,180,0.739,153.1,0.284,,,"empirical, pooled by group"
 holdout,all,lightgbm,180,0.761,162.92,0.303,,,"empirical, pooled by group"
 holdout,all,naive,180,0.767,345.16,0.641,,,"empirical, pooled by group"
-holdout,all,sarima,36,0.889,69.39,0.241,,,statsmodels
+holdout,all,sarima,36,0.889,75.6,0.263,,,statsmodels
 holdout,all,seasonal_naive,180,0.739,166.75,0.31,,,"empirical, pooled by group"
 holdout,group,holt_winters,120,0.75,179.06,0.268,Fast movers with a strong yearly pattern,,"empirical, pooled by group"
 holdout,group,holt_winters,30,0.533,198.0,0.354,Limited history,,"empirical, pooled by group"
@@ -62,7 +62,7 @@ holdout,group,lightgbm,30,0.867,4.48,2.006,Slow movers with a strong yearly patt
 holdout,group,naive,120,0.825,431.81,0.647,Fast movers with a strong yearly pattern,,"empirical, pooled by group"
 holdout,group,naive,30,0.567,339.48,0.607,Limited history,,"empirical, pooled by group"
 holdout,group,naive,30,0.733,4.21,1.887,Slow movers with a strong yearly pattern and months with zero sales,,"empirical, pooled by group"
-holdout,group,sarima,18,0.889,135.06,0.235,Fast movers with a strong yearly pattern,,statsmodels
+holdout,group,sarima,18,0.889,147.48,0.257,Fast movers with a strong yearly pattern,,statsmodels
 holdout,group,sarima,18,0.889,3.72,1.858,Slow movers with a strong yearly pattern and months with zero sales,,statsmodels
 holdout,group,seasonal_naive,120,0.775,199.46,0.299,Fast movers with a strong yearly pattern,,"empirical, pooled by group"
 holdout,group,seasonal_naive,30,0.533,198.0,0.354,Limited history,,"empirical, pooled by group"
@@ -85,12 +85,12 @@ holdout,horizon,naive,30,0.933,345.16,0.633,,3.0,"empirical, pooled by group"
 holdout,horizon,naive,30,0.833,345.16,0.656,,4.0,"empirical, pooled by group"
 holdout,horizon,naive,30,0.533,345.16,0.676,,5.0,"empirical, pooled by group"
 holdout,horizon,naive,30,0.367,345.16,0.692,,6.0,"empirical, pooled by group"
-holdout,horizon,sarima,6,0.833,68.69,0.264,,1.0,statsmodels
-holdout,horizon,sarima,6,1.0,68.93,0.281,,2.0,statsmodels
-holdout,horizon,sarima,6,1.0,69.22,0.26,,3.0,statsmodels
-holdout,horizon,sarima,6,1.0,69.86,0.227,,4.0,statsmodels
-holdout,horizon,sarima,6,0.833,69.76,0.231,,5.0,statsmodels
-holdout,horizon,sarima,6,0.667,69.87,0.202,,6.0,statsmodels
+holdout,horizon,sarima,6,0.833,72.2,0.277,,1.0,statsmodels
+holdout,horizon,sarima,6,1.0,75.27,0.306,,2.0,statsmodels
+holdout,horizon,sarima,6,1.0,76.01,0.285,,3.0,statsmodels
+holdout,horizon,sarima,6,1.0,76.73,0.25,,4.0,statsmodels
+holdout,horizon,sarima,6,0.833,76.63,0.254,,5.0,statsmodels
+holdout,horizon,sarima,6,0.667,76.74,0.222,,6.0,statsmodels
 holdout,horizon,seasonal_naive,30,0.667,166.52,0.29,,1.0,"empirical, pooled by group"
 holdout,horizon,seasonal_naive,30,0.567,166.52,0.289,,2.0,"empirical, pooled by group"
 holdout,horizon,seasonal_naive,30,0.767,166.82,0.306,,3.0,"empirical, pooled by group"

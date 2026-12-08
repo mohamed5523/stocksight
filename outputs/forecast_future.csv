@@ -155,12 +155,12 @@ S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-0
 S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-04-01,874.5,766.17,1029.6,holt_winters,False,60
 S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-05-01,1207.48,1099.15,1362.58,holt_winters,False,60
 S5-I2,S5,I2,Bottled water 6-pack,Fast movers with a strong yearly pattern,2024-06-01,1110.18,1001.86,1265.29,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,506.18,456.8,576.87,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,481.13,431.75,551.82,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,455.47,406.1,526.17,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,413.85,364.47,484.54,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,368.6,319.22,439.29,holt_winters,False,60
-S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,315.84,266.47,386.54,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-01-01,509.12,459.75,579.82,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-02-01,487.8,438.42,558.49,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-03-01,454.99,405.61,525.68,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-04-01,398.96,349.59,469.66,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-05-01,354.23,304.85,424.92,holt_winters,False,60
+S5-I3,S5,I3,Black tea 250 g,Fast movers with a strong yearly pattern,2024-06-01,309.82,260.45,380.52,holt_winters,False,60
 S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-01-01,233.11,202.39,277.1,holt_winters,False,60
 S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-02-01,221.04,190.32,265.03,holt_winters,False,60
 S5-I4,S5,I4,Laundry detergent 3 kg,Fast movers with a strong yearly pattern,2024-03-01,249.58,218.85,293.57,holt_winters,False,60

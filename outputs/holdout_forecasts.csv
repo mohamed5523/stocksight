@@ -563,12 +563,12 @@ holdout,holdout,sarima,S3-I4,Fast movers with a strong yearly pattern,2023-09-01
 holdout,holdout,sarima,S3-I4,Fast movers with a strong yearly pattern,2023-10-01,4,489.0,458.05,402.92,513.19,sarima,model,False,54,383.75
 holdout,holdout,sarima,S3-I4,Fast movers with a strong yearly pattern,2023-11-01,5,425.0,374.71,319.58,429.84,sarima,model,False,54,383.75
 holdout,holdout,sarima,S3-I4,Fast movers with a strong yearly pattern,2023-12-01,6,419.0,377.87,322.74,433.0,sarima,model,False,54,383.75
-holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-07-01,1,850.0,985.44,889.72,1081.17,sarima,model,False,54,957.167
-holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-08-01,2,864.0,865.1,769.36,960.84,sarima,model,False,54,957.167
-holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-09-01,3,907.0,883.17,787.42,978.92,sarima,model,False,54,957.167
-holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-10-01,4,987.0,964.4,868.64,1060.16,sarima,model,False,54,957.167
-holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-11-01,5,968.0,927.91,832.14,1023.68,sarima,model,False,54,957.167
-holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-12-01,6,1181.0,1003.64,907.86,1099.42,sarima,model,False,54,957.167
+holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-07-01,1,850.0,969.45,863.2,1075.71,sarima,model,False,54,957.167
+holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-08-01,2,864.0,844.06,729.29,958.83,sarima,model,False,54,957.167
+holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-09-01,3,907.0,861.49,745.36,977.61,sarima,model,False,54,957.167
+holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-10-01,4,987.0,965.63,849.28,1081.98,sarima,model,False,54,957.167
+holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-11-01,5,968.0,851.67,735.28,968.06,sarima,model,False,54,957.167
+holdout,holdout,sarima,S5-I1,Fast movers with a strong yearly pattern,2023-12-01,6,1181.0,984.16,867.77,1100.54,sarima,model,False,54,957.167
 holdout,holdout,sarima,S5-I5,Slow movers with a strong yearly pattern and months with zero sales,2023-07-01,1,0.0,0.0,0.0,2.17,sarima,model,False,54,2.0
 holdout,holdout,sarima,S5-I5,Slow movers with a strong yearly pattern and months with zero sales,2023-08-01,2,0.0,0.75,0.0,2.92,sarima,model,False,54,2.0
 holdout,holdout,sarima,S5-I5,Slow movers with a strong yearly pattern and months with zero sales,2023-09-01,3,1.0,1.0,0.0,3.17,sarima,model,False,54,2.0

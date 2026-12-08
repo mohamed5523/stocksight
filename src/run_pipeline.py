@@ -143,6 +143,9 @@ def classical_forecast(method, history, months, sid, fold):
     else:
         forecast, lower, upper, info, notes = models.sarima(history, months)
         fit_notes.extend({'method': method, 'fold': fold, 'series': sid, **n} for n in notes)
+    if forecast is None:
+        # no fit converged: the window is scored with seasonal naive and counted as a fallback
+        used, forecast = 'seasonal_naive', models.seasonal_naive(history, months)
     return forecast, lower, upper, used, info
 
 
