@@ -14,10 +14,11 @@ import data_prep
 from folds import make_folds
 import features as feat
 import grouping
+import intervals
 import models
-from config import (CHAMPION_MARGIN, DAILY_FILE, DEV_END, FIGURES, FUTURE, GROUP_MIN_ARI, HOLDOUT, ITEMS, LIMITED_GROUP,
-                    MIN_MONTHS_MODEL, MIN_SARIMA_SERIES, OUTPUTS, REPORT, SIMPLICITY)
-from metrics import scores
+from config import (CHAMPION_MARGIN, DAILY_FILE, DEV_END, FIGURES, FUTURE, GROUP_MIN_ARI, HOLDOUT, INTERVAL_LEVEL,
+                    ITEMS, LIMITED_GROUP, MIN_MONTHS_MODEL, MIN_SARIMA_SERIES, OUTPUTS, REPORT, SIMPLICITY)
+from metrics import coverage, scores
 
 UNIT_COLUMNS = {'mae', 'bias', 'smape', 'mape', 'mean_width', 'forecast', 'lower', 'upper', 'lower_80', 'upper_80', 'by_hand',
                 'pipeline', 'mean_monthly_units', 'aic', 'aicc_add', 'aicc_mul'}
@@ -394,4 +395,60 @@ assert np.allclose(hand_check['by_hand'], hand_check['pipeline'])
 hand_check.insert(0, 'series', check_series)
 save_csv(hand_check, 'hand_check.csv')
 print(hand_check.round(4).to_string(index=False))
+
+
+# 7. 80% prediction intervals on the backtest
+def interval_rows(frame, period):
+    scored = frame[frame['status'].isin(['model', 'fallback'])]
+    rows = []
+    for level, keys in (('all', ['method']), ('group', ['method', 'group']), ('horizon', ['method', 'h'])):
+        for key, part in scored.groupby(keys):
+            key = dict(zip(keys, key if isinstance(key, tuple) else (key,)))
+            rows.append({'period': period, 'level': level, **key, 'n_forecasts': len(part),
+                         'coverage': coverage(part['actual'], part['lower'], part['upper']),
+                         'mean_width': (part['upper'] - part['lower']).mean(),
+                         'width_vs_actual': (part['upper'] - part['lower']).mean() / part['actual'].mean()})
+    return pd.DataFrame(rows)
+
+
+def with_model_intervals(frame):
+    out = frame.copy()
+    model_based = out['model_lower'].notna()
+    out.loc[model_based, 'lower'] = out.loc[model_based, 'model_lower']
+    out.loc[model_based, 'upper'] = out.loc[model_based, 'model_upper']
+    out['interval_source'] = np.where(model_based, 'statsmodels', 'empirical')
+    return out
+
+
+print('\n=== 7. Prediction intervals ===')
+backtest_errors = intervals.own_errors(backtest)
+pooling_scores = []
+for pooling in intervals.POOLING:
+    trial = with_model_intervals(intervals.leave_one_fold_out(backtest, backtest_errors, pooling))
+    trial = trial[trial['status'].isin(['model', 'fallback']) & (trial['interval_source'] == 'empirical')]
+    overall = coverage(trial['actual'], trial['lower'], trial['upper'])
+    by_group = trial.groupby('group').apply(lambda p: coverage(p['actual'], p['lower'], p['upper']))
+    width = trial.groupby('method').apply(lambda p: ((p['upper'] - p['lower']) / p['scale']).mean())
+    pooling_scores.append({'pooling': pooling, 'overall_coverage': overall, 'gap_to_80': abs(overall - INTERVAL_LEVEL),
+                           'mean_scaled_width': width.mean(),
+                           **{f'coverage {g}': v for g, v in by_group.items()}})
+pooling_table = pd.DataFrame(pooling_scores)
+pooling_choice = pooling_table.sort_values(['gap_to_80', 'mean_scaled_width']).iloc[0]['pooling']
+pooling_table['chosen'] = pooling_table['pooling'] == pooling_choice
+save_csv(pooling_table, 'interval_pooling_choice.csv')
+print(pooling_table.round(3).to_string(index=False))
+print('Pooling kept:', pooling_choice)
+spread = backtest_errors.groupby(['used_method', 'h'])['scaled_residual'].quantile([intervals.LOW_Q, intervals.HIGH_Q])
+spread = spread.unstack()
+spread.columns = ['q_low', 'q_high']
+spread['scaled_width'] = spread['q_high'] - spread['q_low']
+save_csv(spread, 'residual_spread_by_horizon.csv', index=True)
+print('Scaled 80% residual range by horizon step:')
+print(spread['scaled_width'].unstack().round(3).to_string())
+backtest = with_model_intervals(intervals.leave_one_fold_out(backtest, backtest_errors, pooling_choice))
+assert (backtest['lower'].dropna() <= backtest['upper'].dropna()).all()
+interval_backtest = interval_rows(backtest, 'backtest')
+forecast_columns = ['period', 'fold', 'method', 'series', 'group', 'month', 'h', 'actual', 'forecast', 'lower', 'upper',
+                    'used_method', 'status', 'limited_history', 'history_months', 'scale']
+save_csv(backtest[forecast_columns].sort_values(['method', 'fold', 'series', 'month']), 'backtest_forecasts.csv')
 print(f'Run time: {time.time() - start:.1f} seconds')
