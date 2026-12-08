@@ -13,8 +13,9 @@ from sklearn.preprocessing import StandardScaler
 import data_prep
 from folds import make_folds
 import grouping
+import models
 from config import (DAILY_FILE, DEV_END, FIGURES, FUTURE, GROUP_MIN_ARI, HOLDOUT, ITEMS, LIMITED_GROUP,
-                    MIN_SARIMA_SERIES, OUTPUTS, REPORT)
+                    MIN_MONTHS_MODEL, MIN_SARIMA_SERIES, OUTPUTS, REPORT)
 
 UNIT_COLUMNS = {'mae', 'bias', 'smape', 'mape', 'mean_width', 'forecast', 'lower', 'upper', 'lower_80', 'upper_80', 'by_hand',
                 'pipeline', 'mean_monthly_units', 'aic', 'aicc_add', 'aicc_mul'}
@@ -104,4 +105,90 @@ summary_lines += [f'| {LIMITED_GROUP} | {len(monthly.columns) - len(labels)} | n
                   f'{pd.Timestamp(ITEMS["I6"]["launch"]):%B %Y} | - | - | - | '
                   f'{", ".join(sorted(monthly.columns.difference(labels.index)))} |']
 (OUTPUTS / 'grouping_summary.md').write_text('\n'.join(summary_lines) + '\n', encoding='utf-8')
+
+
+# 4. Backtest of the baselines, Holt-Winters and SARIMA
+fit_notes = []
+
+
+def history_of(sid, train_end):
+    return monthly.loc[:train_end, sid].dropna()
+
+
+def base_row(period, fold, method, sid, months, history, actual):
+    return pd.DataFrame({'period': period, 'fold': fold, 'method': method, 'series': sid, 'store': sid[:2],
+                         'item': sid[3:], 'group': series_group[sid], 'month': months, 'h': range(1, len(months) + 1),
+                         'actual': actual.to_numpy(), 'history_months': len(history),
+                         'limited_history': len(history) < MIN_MONTHS_MODEL,
+                         'scale': max(history.iloc[-12:].mean(), 1) if len(history) else np.nan})
+
+
+def classical_forecast(method, history, months, sid, fold):
+    used = models.history_rule(history, method)
+    lower = upper = None
+    info = {}
+    if used is None:
+        return None, None, None, None, info
+    if used == 'naive':
+        forecast = models.naive(history, months)
+    elif used == 'seasonal_naive':
+        forecast = models.seasonal_naive(history, months)
+    elif used == 'holt_winters':
+        forecast, info, notes = models.holt_winters(history, months)
+        fit_notes.extend({'method': method, 'fold': fold, 'series': sid, **n} for n in notes)
+    else:
+        forecast, lower, upper, info, notes = models.sarima(history, months)
+        fit_notes.extend({'method': method, 'fold': fold, 'series': sid, **n} for n in notes)
+    return forecast, lower, upper, used, info
+
+
+def run_classical(period, fold, train_end, months, methods):
+    assert train_end < months.min(), 'history must end before the forecast window starts'
+    rows, details = [], []
+    for sid in monthly.columns:
+        history = history_of(sid, train_end)
+        actual = monthly[sid].reindex(months)
+        for method in methods:
+            if method == 'sarima' and sid not in sarima_series:
+                continue
+            frame = base_row(period, fold, method, sid, months, history, actual)
+            forecast, lower, upper, used, info = classical_forecast(method, history, months, sid, fold)
+            frame['used_method'] = used
+            frame['forecast'] = forecast.to_numpy() if forecast is not None else np.nan
+            frame['model_lower'] = lower.to_numpy() if lower is not None else np.nan
+            frame['model_upper'] = upper.to_numpy() if upper is not None else np.nan
+            rows.append(frame)
+            if info:
+                details.append({'period': period, 'fold': fold, 'method': method, 'series': sid, **info})
+    return pd.concat(rows, ignore_index=True), details
+
+
+print('\n=== 4. Backtest: baselines, Holt-Winters, SARIMA ===')
+classical, model_details, hw_variants = [], [], []
+for f in folds:
+    months = pd.date_range(f['test_start'], f['test_end'], freq='MS')
+    frame, details = run_classical('backtest', f['fold'], f['train_end'], months,
+                                   ['naive', 'seasonal_naive', 'holt_winters', 'sarima'])
+    classical.append(frame)
+    model_details += details
+    for sid in monthly.columns:
+        history = history_of(sid, f['train_end'])
+        if len(history) < MIN_MONTHS_MODEL:
+            continue
+        actual = monthly[sid].reindex(months)
+        for option in ['add', 'mul']:
+            if option == 'mul' and (history <= 0).any():
+                continue
+            forecast, _, notes = models.holt_winters(history, months, seasonal=option)
+            fit_notes.extend({'method': f'holt_winters {option} only (comparison)', 'fold': f['fold'], 'series': sid,
+                              **n} for n in notes)
+            hw_variants.append({'fold': f['fold'], 'series': sid, 'seasonal': option,
+                                'mae': np.mean(np.abs(forecast - actual))})
+backtest = pd.concat(classical, ignore_index=True)
+details_table = pd.DataFrame(model_details)
+hw_choice = details_table[details_table['method'] == 'holt_winters']['seasonal'].value_counts()
+print('Holt-Winters seasonal type chosen by AICc:', hw_choice.to_dict())
+sarima_details = details_table[details_table['method'] == 'sarima']
+print(sarima_details[['fold', 'series', 'd', 'D', 'order', 'seasonal_order', 'aic', 'ljung_box_p']].round(3).to_string(
+    index=False))
 print(f'Run time: {time.time() - start:.1f} seconds')
