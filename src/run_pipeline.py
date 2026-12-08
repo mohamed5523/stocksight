@@ -3,22 +3,26 @@ import platform
 import time
 
 import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import lightgbm
 import sklearn
 import statsmodels
 from sklearn.preprocessing import StandardScaler
+from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 
 import data_prep
 from folds import make_folds
 import features as feat
 import grouping
 import intervals
+import make_report
 import models
 from config import (CHAMPION_MARGIN, DAILY_FILE, DEV_END, FIGURES, FUTURE, GROUP_MIN_ARI, HOLDOUT, HORIZON,
-                    INTERVAL_LEVEL, ITEMS, LIMITED_GROUP, MIN_MONTHS_MODEL, MIN_SARIMA_SERIES, OUTPUTS, REPORT,
-                    SIMPLICITY)
+                    INTERVAL_LEVEL, ITEMS, LIMITED_GROUP, MIN_MONTHS_MODEL, MIN_SARIMA_SERIES, N_FOLDS, OUTPUTS,
+                    METHOD_NAMES, REPORT, SIMPLICITY)
 from metrics import coverage, scores
 
 UNIT_COLUMNS = {'mae', 'bias', 'smape', 'mape', 'mean_width', 'forecast', 'lower', 'upper', 'lower_80', 'upper_80', 'by_hand',
@@ -533,4 +537,47 @@ warnings_table.to_csv(OUTPUTS / 'fit_warnings.csv', index=False)
 print('Fitting warnings recorded:')
 print(warnings_table.groupby(['method', 'warning'])['chosen'].agg(['size', 'sum']).rename(
     columns={'size': 'fits', 'sum': 'in the chosen model'}).to_string() if len(warnings_table) else 'none')
-print(f'Run time: {time.time() - start:.1f} seconds')
+
+# 10. Figures and report
+print('\n=== 10. Figures and report ===')
+fig, axes = plt.subplots(len(sarima_series), 2, figsize=(11, 2.4 * len(sarima_series)))
+fold3 = details_table[(details_table['method'] == 'sarima') & (details_table['fold'] == N_FOLDS)].set_index('series')
+for row, sid in enumerate(sarima_series):
+    d, D = int(fold3.loc[sid, 'd']), int(fold3.loc[sid, 'D'])
+    stationary = models.difference(history_of(sid, fold_table.loc[N_FOLDS - 1, 'train_end']), d, D)
+    lags = min(18, len(stationary) // 2 - 1)
+    plot_acf(stationary, lags=lags, ax=axes[row, 0], title=f'{sid} ACF (d={d}, D={D})')
+    plot_pacf(stationary, lags=lags, ax=axes[row, 1], title=f'{sid} PACF (d={d}, D={D})')
+    for ax in axes[row]:
+        ax.set_xlabel('lag (months)')
+        ax.set_ylabel('correlation')
+fig.suptitle(f'ACF and PACF of the differenced training data, fold {N_FOLDS} (95% band shaded)')
+fig.tight_layout(rect=(0, 0, 1, 0.985))
+fig.savefig(FIGURES / 'sarima_acf_pacf.png', dpi=110)
+plt.close(fig)
+
+fan_series = ['S3-I2', 'S2-I5', 'S1-I6']
+fig, axes = plt.subplots(1, len(fan_series), figsize=(15, 4.4))
+for ax, sid in zip(axes, fan_series):
+    actual = monthly[sid].loc['2021-01-01':].dropna()
+    part = forecast_future[forecast_future['series'] == sid]
+    ax.plot(actual.index, actual.values, color='#191919', marker='o', markersize=3, label='actual units')
+    ax.plot(part['month'], part['forecast'], color='#257de0', marker='o', markersize=3,
+            label=f"forecast ({METHOD_NAMES[part['method_used'].iloc[0]]})")
+    ax.fill_between(part['month'], part['lower_80'], part['upper_80'], color='#257de0', alpha=0.2,
+                    label='80% prediction interval')
+    ax.set_title(f"{sid} {ITEMS[sid[3:]]['name']}\n({series_group[sid]})", fontsize=9)
+    ax.set_ylabel('units per month')
+    ax.set_xlabel('month')
+    ax.grid(alpha=0.3)
+    ax.legend(loc='upper left', fontsize=8)
+    ax.tick_params(axis='x', labelrotation=45)
+fig.suptitle('Forecast for January to June 2024 with the 80% prediction interval')
+fig.tight_layout()
+fig.savefig(FIGURES / 'fan_chart.png', dpi=120)
+plt.close(fig)
+
+make_report.build()
+print('Saved report/forecast_report.md')
+runtime = time.time() - start
+print(f'Run time: {runtime:.1f} seconds')
